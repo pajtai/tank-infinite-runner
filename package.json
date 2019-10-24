@@ -28,6 +28,7 @@
     "reactman": "reactman --config ./templates/reactman.config.js"
   },
   "dependencies": {
+    "@types/pixi.js": "^4.8.9",
     "eev": "^0.1.5",
     "lodash.find": "^4.6.0",
     "mobx": "^5.14.0",

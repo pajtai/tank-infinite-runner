@@ -1,3 +1,5 @@
 import './index.html';
 
-console.log('hi');
+import { engine } from "./engine";
+
+engine.start();
