@@ -1,9 +1,16 @@
-import * as grass from '../images/towerDefense_tile162.png';
+import * as PATH_UP_RH from '../images/towerDefense_tile023.png';
+import * as GRASS from '../images/towerDefense_tile024.png';
+import * as PATH_UP_LH from '../images/towerDefense_tile025.png';
+import * as PATH_LEFT_TURN_LOWER_BIG from '../images/towerDefense_tile026.png';
+import * as PATH_RIGHT_TURN_LOWER_BIG from '../images/towerDefense_tile027.png';
+import * as PATH_LEFT_TURN_LOWER_SMALL from '../images/towerDefense_tile002.png';
+import * as PATH_RIGHT_TURN_LOWER_SMALL from '../images/towerDefense_tile299.png';
+import * as PATH_SIDE_LOWER from '../images/towerDefense_tile001.png';
 
-import { events, Events } from '../events';
-import { grid, Grid } from '../models/grid';
-import { app } from '../app';
-import { Sprite } from 'pixi.js';
+import {events, Events} from '../events';
+import {grid, Grid, Tile} from '../models/grid';
+import {app} from '../app';
+import {Sprite} from 'pixi.js';
 
 class Terrain {
     start() {
@@ -14,7 +21,34 @@ class Terrain {
     gridUpdate() {
         grid.getTileMatrix().forEach((row, rowNumber) => {
             row.forEach((tile, column) => {
-                app.stage.addChild(this.createSprite(grass, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
+                let pattern: Tile = null;
+                switch (tile) {
+                    case Tile.PATH_UP_LH:
+                        pattern = PATH_UP_LH;
+                        break;
+                    case Tile.PATH_UP_RH:
+                        pattern = PATH_UP_RH;
+                        break;
+                    case Tile.PATH_LEFT_TURN_LOWER_BIG:
+                        pattern = PATH_LEFT_TURN_LOWER_BIG;
+                        break;
+                    case Tile.PATH_LEFT_TURN_LOWER_SMALL:
+                        pattern = PATH_LEFT_TURN_LOWER_SMALL;
+                        break;
+                    case Tile.PATH_RIGHT_TURN_LOWER_BIG:
+                        pattern = PATH_RIGHT_TURN_LOWER_BIG;
+                        break;
+                    case Tile.PATH_RIGHT_TURN_LOWER_SMALL:
+                        pattern = PATH_RIGHT_TURN_LOWER_SMALL;
+                        break;
+                    case Tile.PATH_SIDE_LOWER:
+                        pattern = PATH_SIDE_LOWER;
+                        break;
+                    default:
+                        pattern = GRASS;
+                        break;
+                }
+                app.stage.addChild(this.createSprite(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
             });
         });
     }
