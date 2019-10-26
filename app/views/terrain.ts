@@ -5,7 +5,14 @@ import * as PATH_LEFT_TURN_LOWER_BIG from '../images/towerDefense_tile026.png';
 import * as PATH_RIGHT_TURN_LOWER_BIG from '../images/towerDefense_tile027.png';
 import * as PATH_LEFT_TURN_LOWER_SMALL from '../images/towerDefense_tile002.png';
 import * as PATH_RIGHT_TURN_LOWER_SMALL from '../images/towerDefense_tile299.png';
+
+import * as PATH_SIDE_UPPER from '../images/towerDefense_tile047.png';
 import * as PATH_SIDE_LOWER from '../images/towerDefense_tile001.png';
+
+import * as PATH_LEFT_TURN_UPPER_BIG from '../images/towerDefense_tile004.png';
+import * as PATH_RIGHT_TURN_UPPER_BIG from '../images/towerDefense_tile003.png';
+import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png';
+import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
 
 import {events, Events} from '../events';
 import {grid, Grid, Tile} from '../models/grid';
@@ -41,8 +48,23 @@ class Terrain {
                     case Tile.PATH_RIGHT_TURN_LOWER_SMALL:
                         pattern = PATH_RIGHT_TURN_LOWER_SMALL;
                         break;
+                    case Tile.PATH_LEFT_TURN_UPPER_BIG:
+                        pattern = PATH_LEFT_TURN_UPPER_BIG;
+                        break;
+                    case Tile.PATH_LEFT_TURN_UPPER_SMALL:
+                        pattern = PATH_LEFT_TURN_UPPER_SMALL;
+                        break;
+                    case Tile.PATH_RIGHT_TURN_UPPER_BIG:
+                        pattern = PATH_RIGHT_TURN_UPPER_BIG;
+                        break;
+                    case Tile.PATH_RIGHT_TURN_UPPER_SMALL:
+                        pattern = PATH_RIGHT_TURN_UPPER_SMALL;
+                        break;
                     case Tile.PATH_SIDE_LOWER:
                         pattern = PATH_SIDE_LOWER;
+                        break;
+                    case Tile.PATH_SIDE_UPPER:
+                        pattern = PATH_SIDE_UPPER;
                         break;
                     default:
                         pattern = GRASS;
