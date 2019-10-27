@@ -22,6 +22,7 @@ import { Container, Sprite} from 'pixi.js';
 class Terrain {
     private readonly vy: number = 0.01;
     private readonly terrain: Container;
+    private numRows: number = 0;
 
     constructor() {
         this.tick = this.tick.bind(this);
@@ -38,52 +39,56 @@ class Terrain {
 
     gridUpdate() {
         grid.getTileMatrix().forEach((row, rowNumber) => {
-            row.forEach((tile, column) => {
-                let pattern: Tile = null;
-                switch (tile) {
-                    case Tile.PATH_UP_LH:
-                        pattern = PATH_UP_LH;
-                        break;
-                    case Tile.PATH_UP_RH:
-                        pattern = PATH_UP_RH;
-                        break;
-                    case Tile.PATH_LEFT_TURN_LOWER_BIG:
-                        pattern = PATH_LEFT_TURN_LOWER_BIG;
-                        break;
-                    case Tile.PATH_LEFT_TURN_LOWER_SMALL:
-                        pattern = PATH_LEFT_TURN_LOWER_SMALL;
-                        break;
-                    case Tile.PATH_RIGHT_TURN_LOWER_BIG:
-                        pattern = PATH_RIGHT_TURN_LOWER_BIG;
-                        break;
-                    case Tile.PATH_RIGHT_TURN_LOWER_SMALL:
-                        pattern = PATH_RIGHT_TURN_LOWER_SMALL;
-                        break;
-                    case Tile.PATH_LEFT_TURN_UPPER_BIG:
-                        pattern = PATH_LEFT_TURN_UPPER_BIG;
-                        break;
-                    case Tile.PATH_LEFT_TURN_UPPER_SMALL:
-                        pattern = PATH_LEFT_TURN_UPPER_SMALL;
-                        break;
-                    case Tile.PATH_RIGHT_TURN_UPPER_BIG:
-                        pattern = PATH_RIGHT_TURN_UPPER_BIG;
-                        break;
-                    case Tile.PATH_RIGHT_TURN_UPPER_SMALL:
-                        pattern = PATH_RIGHT_TURN_UPPER_SMALL;
-                        break;
-                    case Tile.PATH_SIDE_LOWER:
-                        pattern = PATH_SIDE_LOWER;
-                        break;
-                    case Tile.PATH_SIDE_UPPER:
-                        pattern = PATH_SIDE_UPPER;
-                        break;
-                    default:
-                        pattern = GRASS;
-                        break;
-                }
-                this.terrain.addChild(this.createSprite(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
-            });
+            this.numRows += 1;
+            row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
         });
+    }
+
+    addTileToTerrain(tile: Tile, column: number, rowNumber: number) {
+        let pattern: Tile = null;
+        switch (tile) {
+            case Tile.PATH_UP_LH:
+                pattern = PATH_UP_LH;
+                break;
+            case Tile.PATH_UP_RH:
+                pattern = PATH_UP_RH;
+                break;
+            case Tile.PATH_LEFT_TURN_LOWER_BIG:
+                pattern = PATH_LEFT_TURN_LOWER_BIG;
+                break;
+            case Tile.PATH_LEFT_TURN_LOWER_SMALL:
+                pattern = PATH_LEFT_TURN_LOWER_SMALL;
+                break;
+            case Tile.PATH_RIGHT_TURN_LOWER_BIG:
+                pattern = PATH_RIGHT_TURN_LOWER_BIG;
+                break;
+            case Tile.PATH_RIGHT_TURN_LOWER_SMALL:
+                pattern = PATH_RIGHT_TURN_LOWER_SMALL;
+                break;
+            case Tile.PATH_LEFT_TURN_UPPER_BIG:
+                pattern = PATH_LEFT_TURN_UPPER_BIG;
+                break;
+            case Tile.PATH_LEFT_TURN_UPPER_SMALL:
+                pattern = PATH_LEFT_TURN_UPPER_SMALL;
+                break;
+            case Tile.PATH_RIGHT_TURN_UPPER_BIG:
+                pattern = PATH_RIGHT_TURN_UPPER_BIG;
+                break;
+            case Tile.PATH_RIGHT_TURN_UPPER_SMALL:
+                pattern = PATH_RIGHT_TURN_UPPER_SMALL;
+                break;
+            case Tile.PATH_SIDE_LOWER:
+                pattern = PATH_SIDE_LOWER;
+                break;
+            case Tile.PATH_SIDE_UPPER:
+                pattern = PATH_SIDE_UPPER;
+                break;
+            default:
+                pattern = GRASS;
+                break;
+        }
+        console.log(rowNumber);
+        this.terrain.addChild(this.createSprite(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
     createSprite(image : any, x: number, y: number) {
@@ -94,7 +99,11 @@ class Terrain {
     }
 
     tick(delta: number) {
-        this.terrain.y += delta * this.vy;
+        this.terrain.y += (delta * this.vy);
+        if (this.numRows * Grid.TILE_SIZE + this.terrain.y > this.numRows * Grid.TILE_SIZE) {
+            console.log('adding');
+            this.numRows += 1;
+        }
     }
 }
 
