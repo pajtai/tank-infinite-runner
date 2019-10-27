@@ -17,9 +17,20 @@ import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png
 import {events, Events} from '../events';
 import {grid, Grid, Tile} from '../models/grid';
 import {app} from '../app';
-import {Sprite} from 'pixi.js';
+import { Container, Sprite} from 'pixi.js';
 
 class Terrain {
+    private readonly vy: number = 0.01;
+    private readonly terrain: Container;
+
+    constructor() {
+        this.tick = this.tick.bind(this);
+        this.terrain = new Container();
+        this.terrain.x = this.terrain.y = 0;
+        app.stage.addChild(this.terrain);
+        events.on(Events.TICK, this.tick);
+    }
+
     start() {
         this.gridUpdate = this.gridUpdate.bind(this);
         events.on(Events.GRID_UPDATE, this.gridUpdate);
@@ -70,7 +81,7 @@ class Terrain {
                         pattern = GRASS;
                         break;
                 }
-                app.stage.addChild(this.createSprite(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
+                this.terrain.addChild(this.createSprite(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
             });
         });
     }
@@ -80,6 +91,10 @@ class Terrain {
         sprite.x = x;
         sprite.y = y;
         return sprite;
+    }
+
+    tick(delta: number) {
+        this.terrain.y += delta * this.vy;
     }
 }
 

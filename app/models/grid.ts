@@ -59,8 +59,6 @@ class Grid {
                 currentRowArray.push(Tile.GRASS);
             }
 
-
-                console.log('turning row');
                 if (previousLeftPathEdge < currentLeftPathEdge) {
                     if (row === lastRowTurned) {
                         // Right turn lower
