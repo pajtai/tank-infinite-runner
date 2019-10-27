@@ -23,6 +23,7 @@ class Terrain {
     private readonly vy: number = 0.01;
     private readonly terrain: Container;
     private numRows: number = 0;
+    private screenRows: number = 0;
 
     constructor() {
         this.tick = this.tick.bind(this);
@@ -40,6 +41,7 @@ class Terrain {
     gridUpdate() {
         grid.getTileMatrix().forEach((row, rowNumber) => {
             this.numRows += 1;
+            this.screenRows += 1;
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
         });
     }
@@ -87,7 +89,6 @@ class Terrain {
                 pattern = GRASS;
                 break;
         }
-        console.log(rowNumber);
         this.terrain.addChild(this.createSprite(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
@@ -100,9 +101,11 @@ class Terrain {
 
     tick(delta: number) {
         this.terrain.y += (delta * this.vy);
-        if (this.numRows * Grid.TILE_SIZE + this.terrain.y > this.numRows * Grid.TILE_SIZE) {
-            console.log('adding');
+        if (this.terrain.y > (this.numRows - this.screenRows) * Grid.TILE_SIZE) {
             this.numRows += 1;
+            const rowNumber = this.screenRows - this.numRows;
+            const row = grid.getNewRow(rowNumber);
+            row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
         }
     }
 }

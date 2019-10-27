@@ -54,6 +54,12 @@ class Grid {
         events.emit(Events.GRID_UPDATE);
     }
 
+    getNewRow(row: number) {
+        const currentRowArray: Tile[] = this.getRowArray(row);
+        this.grid.unshift(currentRowArray);
+        return currentRowArray;
+    }
+
     getRowArray(row: number) {
         if (row + 3 <= this.lastRowTurned) {
             this.previousLeftPathEdge = this.currentLeftPathEdge;
