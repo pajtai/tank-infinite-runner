@@ -19,36 +19,40 @@ import {grid, Grid, Tile} from '../collections/grid';
 import {app} from '../app';
 import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
-import {Tank} from "./Tank";
+import {Tank} from './Tank';
+import {CameraView} from './CameraView';
 
 class Terrain {
     private readonly vy: number = 0.01;
     private readonly terrain: Container;
     private numRows: number = 0;
     private screenRows: number = 0;
+    private readonly cameraView: CameraView;
+    private tank: Tank;
 
     constructor() {
         this.tick = this.tick.bind(this);
         this.terrain = new Container();
         this.terrain.x = this.terrain.y = 0;
+        this.cameraView = new CameraView(0, 0, window.innerWidth, window.innerHeight);
         app.stage.addChild(this.terrain);
         events.on(Events.TICK, this.tick);
     }
 
     start() {
-        this.gridUpdate = this.gridUpdate.bind(this);
-        events.on(Events.GRID_UPDATE, this.gridUpdate);
+        this.gridInitialized = this.gridInitialized.bind(this);
+        events.on(Events.GRID_INITIALIZED, this.gridInitialized);
     }
 
-    gridUpdate() {
+    gridInitialized() {
         grid.getTileMatrix().forEach((row, rowNumber) => {
             this.numRows += 1;
             this.screenRows += 1;
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
         });
         // TODO: move tank addition to a more appropriate place
-        const tank = new Tank(64, 320);
-        tank.addToParent(this.terrain);
+        this.tank = new Tank(64, 750);
+        this.tank.addToParent(this.terrain);
     }
 
     addTileToTerrain(tile: Tile, column: number, rowNumber: number) {
@@ -99,11 +103,15 @@ class Terrain {
 
     tick(delta: number) {
         this.terrain.y += (delta * this.vy);
+        this.cameraView.updateTopBoundary(-this.terrain.y);
         if (this.terrain.y > (this.numRows - this.screenRows) * Grid.TILE_SIZE) {
             this.numRows += 1;
             const rowNumber = this.screenRows - this.numRows;
             const row = grid.getNewRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
+        }
+        if (!this.cameraView.doesContain(this.tank)) {
+            events.emit(Events.GAME_OVER);
         }
     }
 }

@@ -49,7 +49,7 @@ class Grid {
             const currentRowArray: Tile[] = this.getRowArray(row);
             this.grid.unshift(currentRowArray);
         }
-        events.emit(Events.GRID_UPDATE);
+        events.emit(Events.GRID_INITIALIZED);
     }
 
     getNewRow(row: number) {

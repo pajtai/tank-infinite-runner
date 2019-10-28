@@ -5,7 +5,8 @@ import * as turret from '../images/towerDefense_tile292.png';
 import {createSpriteFromImage} from '../utils';
 
 class Tank {
-    private readonly container: Container;
+    public readonly container: Container;
+
     private readonly base: Sprite;
     private readonly turret: Sprite;
 

@@ -4,7 +4,8 @@ import * as EventsEmitter from 'eev';
 const events = new EventsEmitter();
 
 enum Events {
-    GRID_UPDATE = 'grid-update',
+    GAME_OVER = 'game-over',
+    GRID_INITIALIZED = 'grid-update',
     TICK = 'tick'
 }
 

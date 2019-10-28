@@ -1,4 +1,4 @@
-import {Sprite} from "pixi.js";
+import {Sprite} from 'pixi.js';
 
 function createSpriteFromImage(image : any, x: number, y: number) {
     const sprite: Sprite = Sprite.from(image);
@@ -7,8 +7,12 @@ function createSpriteFromImage(image : any, x: number, y: number) {
     return sprite;
 }
 
+function isBetweenInclusive(toTest: number, lower: number, upper: number) {
+    return (toTest >= lower) && (toTest <= upper);
+}
+
 function randomIntFromInterval(min: number, max: number) {
     return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-export { createSpriteFromImage, randomIntFromInterval };
+export { createSpriteFromImage, isBetweenInclusive, randomIntFromInterval };
