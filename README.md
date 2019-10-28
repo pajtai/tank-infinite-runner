@@ -11,9 +11,9 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 
 ## TODOS:
 * [x] Scrolling landscape of tiles
-* [ ] Tank that can move all around (diagonal by holding multiple keys)
-* [ ] Tank can't exit screen
-* [ ] Tank dies if it scrolls off the bottom
+* [x] Tank that can move all around (diagonal by holding multiple keys)
+* [x] Tank can't exit screen
+* [x] Tank dies if it scrolls off the bottom
 * [ ] Walls that tank cannot move around
 * [ ] Tank can shoot (arrows to move w,a,s,d to shoot - diagonal shooting too)
 * [ ] Tank can destroy walls

@@ -1,5 +1,6 @@
 import * as PATH_UP_RH from '../images/towerDefense_tile023.png';
 import * as GRASS from '../images/towerDefense_tile024.png';
+import * as ROCK from '../images/towerDefense_tile136.png';
 import * as PATH_UP_LH from '../images/towerDefense_tile025.png';
 import * as PATH_LEFT_TURN_LOWER_BIG from '../images/towerDefense_tile026.png';
 import * as PATH_RIGHT_TURN_LOWER_BIG from '../images/towerDefense_tile027.png';
@@ -15,7 +16,7 @@ import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png'
 import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
 
 import {events, Events} from '../events';
-import {grid, Grid, Tile} from '../collections/grid';
+import {grid, Grid, TilesObstructions, TilesPaths} from '../collections/grid';
 import {app} from '../app';
 import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
@@ -49,49 +50,51 @@ class Terrain {
             this.numRows += 1;
             this.screenRows += 1;
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
+            const obstacles = grid.getObstaclesRowArray(rowNumber);
+            obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));
         });
         // TODO: move tank addition to a more appropriate place
         this.tank = new Tank(64, 600);
         this.tank.addToParent(this.terrain);
     }
 
-    addTileToTerrain(tile: Tile, column: number, rowNumber: number) {
-        let pattern: Tile = null;
+    addTileToTerrain(tile: TilesPaths, column: number, rowNumber: number) {
+        let pattern: TilesPaths = null;
         switch (tile) {
-            case Tile.PATH_UP_LH:
+            case TilesPaths.PATH_UP_LH:
                 pattern = PATH_UP_LH;
                 break;
-            case Tile.PATH_UP_RH:
+            case TilesPaths.PATH_UP_RH:
                 pattern = PATH_UP_RH;
                 break;
-            case Tile.PATH_LEFT_TURN_LOWER_BIG:
+            case TilesPaths.PATH_LEFT_TURN_LOWER_BIG:
                 pattern = PATH_LEFT_TURN_LOWER_BIG;
                 break;
-            case Tile.PATH_LEFT_TURN_LOWER_SMALL:
+            case TilesPaths.PATH_LEFT_TURN_LOWER_SMALL:
                 pattern = PATH_LEFT_TURN_LOWER_SMALL;
                 break;
-            case Tile.PATH_RIGHT_TURN_LOWER_BIG:
+            case TilesPaths.PATH_RIGHT_TURN_LOWER_BIG:
                 pattern = PATH_RIGHT_TURN_LOWER_BIG;
                 break;
-            case Tile.PATH_RIGHT_TURN_LOWER_SMALL:
+            case TilesPaths.PATH_RIGHT_TURN_LOWER_SMALL:
                 pattern = PATH_RIGHT_TURN_LOWER_SMALL;
                 break;
-            case Tile.PATH_LEFT_TURN_UPPER_BIG:
+            case TilesPaths.PATH_LEFT_TURN_UPPER_BIG:
                 pattern = PATH_LEFT_TURN_UPPER_BIG;
                 break;
-            case Tile.PATH_LEFT_TURN_UPPER_SMALL:
+            case TilesPaths.PATH_LEFT_TURN_UPPER_SMALL:
                 pattern = PATH_LEFT_TURN_UPPER_SMALL;
                 break;
-            case Tile.PATH_RIGHT_TURN_UPPER_BIG:
+            case TilesPaths.PATH_RIGHT_TURN_UPPER_BIG:
                 pattern = PATH_RIGHT_TURN_UPPER_BIG;
                 break;
-            case Tile.PATH_RIGHT_TURN_UPPER_SMALL:
+            case TilesPaths.PATH_RIGHT_TURN_UPPER_SMALL:
                 pattern = PATH_RIGHT_TURN_UPPER_SMALL;
                 break;
-            case Tile.PATH_SIDE_LOWER:
+            case TilesPaths.PATH_SIDE_LOWER:
                 pattern = PATH_SIDE_LOWER;
                 break;
-            case Tile.PATH_SIDE_UPPER:
+            case TilesPaths.PATH_SIDE_UPPER:
                 pattern = PATH_SIDE_UPPER;
                 break;
             default:
@@ -101,13 +104,24 @@ class Terrain {
         this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
+    addObstacleToTerrain(tile: TilesObstructions, column: number, rowNumber: number) {
+        let pattern: TilesObstructions = null;
+        switch (tile) {
+            case TilesObstructions.ROCK:
+                pattern = ROCK;
+        }
+        if (pattern !== null) {
+            this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
+        }
+    }
+
     tick(delta: number) {
         this.terrain.y += (delta * this.vy);
         this.cameraView.updateTopBoundary(-this.terrain.y);
         if (this.terrain.y > (this.numRows - this.screenRows) * Grid.TILE_SIZE) {
             this.numRows += 1;
             const rowNumber = this.screenRows - this.numRows;
-            const row = grid.getNewRow(rowNumber);
+            const row = grid.getNewPathsRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
 
             // Make sure tank show up on top
