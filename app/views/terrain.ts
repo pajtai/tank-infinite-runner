@@ -15,9 +15,11 @@ import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png'
 import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
 
 import {events, Events} from '../events';
-import {grid, Grid, Tile} from '../models/grid';
+import {grid, Grid, Tile} from '../collections/grid';
 import {app} from '../app';
-import { Container, Sprite} from 'pixi.js';
+import {Container} from 'pixi.js';
+import {createSpriteFromImage} from '../utils';
+import {Tank} from "./Tank";
 
 class Terrain {
     private readonly vy: number = 0.01;
@@ -44,6 +46,9 @@ class Terrain {
             this.screenRows += 1;
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
         });
+        // TODO: move tank addition to a more appropriate place
+        const tank = new Tank(64, 320);
+        tank.addToParent(this.terrain);
     }
 
     addTileToTerrain(tile: Tile, column: number, rowNumber: number) {
@@ -89,14 +94,7 @@ class Terrain {
                 pattern = GRASS;
                 break;
         }
-        this.terrain.addChild(this.createSprite(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
-    }
-
-    createSprite(image : any, x: number, y: number) {
-        const sprite : Sprite = Sprite.from(image);
-        sprite.x = x;
-        sprite.y = y;
-        return sprite;
+        this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
     tick(delta: number) {

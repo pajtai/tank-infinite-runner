@@ -10,13 +10,14 @@ There are various enemies. These have to be destroyed before they scroll off.
 Initially you start with just wall. Towers that shoot at you are added. Then airplanes etc.
 
 ## TODOS:
-* [ ] Scrolling landscape of tiles
+* [x] Scrolling landscape of tiles
 * [ ] Tank that can move all around (diagonal by holding multiple keys)
 * [ ] Tank can't exit screen
 * [ ] Tank dies if it scrolls off the bottom
 * [ ] Walls that tank cannot move around
 * [ ] Tank can shoot (arrows to move w,a,s,d to shoot - diagonal shooting too)
 * [ ] Tank can destroy walls
+* [ ] Tank move faster on path, slower on grass
 * [ ] Towers that shoot at tank
 * [ ] Health is displayed and you die if it runs out
 * [ ] Tank can destroy towers

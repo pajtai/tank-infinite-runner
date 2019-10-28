@@ -3,8 +3,6 @@ import {Events, events} from '../events';
 import { randomIntFromInterval } from '../utils';
 
 enum Tile {
-    WALL,
-    NO_WALL,
     GRASS,
     PATH_UP_LH,
     PATH_UP_RH,
@@ -120,10 +118,6 @@ class Grid {
             }
         }
         return currentRowArray;
-    }
-
-    getRandomTile() {
-        return Math.random() < 0.2 ? Tile.WALL : Tile.NO_WALL;
     }
 
     getTileMatrix() {

@@ -1,7 +1,7 @@
 import './index.html';
 
 import { engine } from './engine';
-import { grid } from './models/grid';
+import { grid } from './collections/grid';
 import { terrain } from './views/terrain';
 
 terrain.start();
