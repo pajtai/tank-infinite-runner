@@ -51,7 +51,7 @@ class Terrain {
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
         });
         // TODO: move tank addition to a more appropriate place
-        this.tank = new Tank(64, 750);
+        this.tank = new Tank(64, 600);
         this.tank.addToParent(this.terrain);
     }
 
@@ -109,6 +109,10 @@ class Terrain {
             const rowNumber = this.screenRows - this.numRows;
             const row = grid.getNewRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
+
+            // Make sure tank show up on top
+            this.tank.removeFromParent(this.terrain);
+            this.tank.addToParent(this.terrain);
         }
         if (!this.cameraView.doesContain(this.tank)) {
             events.emit(Events.GAME_OVER);
