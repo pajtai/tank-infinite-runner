@@ -14,7 +14,10 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Tank that can move all around (diagonal by holding multiple keys)
 * [x] Tank can't exit screen
 * [x] Tank dies if it scrolls off the bottom
-* [ ] Walls that tank cannot move around
+* [x] Walls that tank cannot move around
+* [ ] More exact collisions (look at size of sprites in grid)
+* [ ] Tank turns in direction it's going
+* [ ] Tanks moves in direction it's pointing and there is a limit to how quickly it spins
 * [ ] Tank can shoot (arrows to move w,a,s,d to shoot - diagonal shooting too)
 * [ ] Tank can destroy walls
 * [ ] Tank move faster on path, slower on grass
@@ -23,6 +26,7 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [ ] Tank can destroy towers
 * [ ] Tower scrolls off and you die
 * [ ] Increase difficulty with time
+* [ ] Sound
 * [ ] Restart from where you left off
 * [ ] Power ups after destroying towers sometimes
 * [ ] Other types of towers, e.g. rockets

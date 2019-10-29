@@ -84,8 +84,8 @@ class Tank {
 
         const x = this.container.x;
         const y = this.container.y;
-        const hw = this.container.width/2;
-        const hh = this.container.height/2;
+        const hw = this.container.width/2 - 3;
+        const hh = this.container.height/2 - 3;
 
         // console.log(x, y);
         const topLeft: Tile = this.convertPixelToTile(new Point(x - hw, y - hh));
