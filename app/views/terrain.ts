@@ -16,7 +16,7 @@ import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png'
 import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
 
 import {events, Events} from '../events';
-import {grid, Grid, TilesObstructions, TilesPaths} from '../collections/grid';
+import {grid, Grid, TilesObstacles, TilesPaths} from '../collections/grid';
 import {app} from '../app';
 import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
@@ -50,7 +50,7 @@ class Terrain {
             this.numRows += 1;
             this.screenRows += 1;
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
-            const obstacles = grid.getObstaclesRowArray(rowNumber);
+            const obstacles: TilesObstacles[] = grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));
         });
         // TODO: move tank addition to a more appropriate place
@@ -101,13 +101,14 @@ class Terrain {
                 pattern = GRASS;
                 break;
         }
+        // TODO: add column / row conversion to pixels as a utility
         this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
-    addObstacleToTerrain(tile: TilesObstructions, column: number, rowNumber: number) {
-        let pattern: TilesObstructions = null;
+    addObstacleToTerrain(tile: TilesObstacles, column: number, rowNumber: number) {
+        let pattern: TilesObstacles = null;
         switch (tile) {
-            case TilesObstructions.ROCK:
+            case TilesObstacles.ROCK:
                 pattern = ROCK;
         }
         if (pattern !== null) {
@@ -123,7 +124,8 @@ class Terrain {
             const rowNumber = this.screenRows - this.numRows;
             const row = grid.getNewPathsRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
-
+            const obstacles: TilesObstacles[] = grid.getObstaclesRowArray(rowNumber);
+            obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));
             // Make sure tank show up on top
             this.tank.removeFromParent(this.terrain);
             this.tank.addToParent(this.terrain);

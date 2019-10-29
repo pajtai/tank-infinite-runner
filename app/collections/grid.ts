@@ -17,9 +17,19 @@ enum TilesPaths {
     PATH_RIGHT_TURN_LOWER_SMALL,
     PATH_RIGHT_TURN_UPPER_SMALL
 }
-enum TilesObstructions {
+enum TilesObstacles {
     CLEAR,
     ROCK
+}
+
+class Tile {
+    public readonly column: number;
+    public readonly row: number;
+
+    constructor(column: number, row: number) {
+        this.column = column;
+        this.row = row;
+    }
 }
 
 // TODO: randomly create lengths of wall
@@ -29,7 +39,7 @@ class Grid {
     private readonly columns: number;
     private readonly rows: number;
     private readonly gridPath: TilesPaths[][];
-    private readonly gridObstructions: TilesObstructions[][];
+    private readonly gridObstacles: TilesObstacles[][];
     private currentLeftPathEdge: number;
     private previousLeftPathEdge: number;
     private lastRowTurned: number;
@@ -38,7 +48,7 @@ class Grid {
         this.columns = columns;
         this.rows = rows;
         this.gridPath = [];
-        this.gridObstructions = [];
+        this.gridObstacles = [];
     }
 
     getRandomLeftPathEdge() {
@@ -54,8 +64,6 @@ class Grid {
         for (let row = this.rows - 1; row >= 0; row--) {
             const currentPathRowArray: TilesPaths[] = this.getPathRowArray(row);
             this.gridPath.unshift(currentPathRowArray);
-
-            const currentObstacleRowArray: TilesObstructions[] = this.getObstaclesRowArray(row);
         }
         events.emit(Events.GRID_INITIALIZED);
     }
@@ -67,14 +75,14 @@ class Grid {
     }
 
     getObstaclesRowArray(row: number) {
-        if (this.gridObstructions[row]) {
-            return this.gridObstructions[row];
+        if (this.gridObstacles[row]) {
+            return this.gridObstacles[row];
         }
-        let currentRowArray: TilesObstructions[] = [];
+        let currentRowArray: TilesObstacles[] = [];
         for (let column = 0; column < this.columns; ++column) {
-            currentRowArray.push(Math.random() < 0.25 ? TilesObstructions.ROCK : TilesObstructions.CLEAR);
+            currentRowArray.push(Math.random() < 0.1 ? TilesObstacles.ROCK : TilesObstacles.CLEAR);
         }
-        this.gridObstructions[row] = currentRowArray;
+        this.gridObstacles[row] = currentRowArray;
         return currentRowArray;
     }
 
@@ -143,10 +151,14 @@ class Grid {
     getTileMatrix() {
         return this.gridPath;
     }
+
+    isClear(tile: Tile) {
+        return this.getObstaclesRowArray(tile.row)[tile.column] === TilesObstacles.CLEAR;
+    }
 }
 
 const columns = Math.ceil(window.innerWidth / Grid.TILE_SIZE);
 const rows = Math.ceil(window.innerHeight / Grid.TILE_SIZE);
 const grid = new Grid(columns, rows);
 
-export { grid, Grid, TilesPaths, TilesObstructions };
+export { grid, Grid, Tile, TilesPaths, TilesObstacles };

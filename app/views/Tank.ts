@@ -1,17 +1,12 @@
-import {Container, Sprite} from 'pixi.js';
+import {Container, Point, Sprite} from 'pixi.js';
 
 import * as base from '../images/towerDefense_tile269.png';
 import * as turret from '../images/towerDefense_tile292.png';
 import {createSpriteFromImage} from '../utils';
 import {Events, events} from '../events';
 import {Directions} from '../user-interaction';
+import {grid, Grid, Tile} from '../collections/grid';
 
-class KeyState {
-    LEFT_PRESSED: boolean = false;
-    UP_PRESSED: boolean = false;
-    RIGHT_PRESSED: boolean = false;
-    DOWN_PRESSED: boolean = false;
-}
 class Tank {
     public readonly container: Container;
 
@@ -81,8 +76,36 @@ class Tank {
     }
 
     tick(delta: number) {
+        if (!this.vx && !this.vy) {
+            return;
+        }
         this.container.x += (delta * this.vx);
         this.container.y += (delta * this.vy);
+
+        const x = this.container.x;
+        const y = this.container.y;
+        const hw = this.container.width/2;
+        const hh = this.container.height/2;
+
+        // console.log(x, y);
+        const topLeft: Tile = this.convertPixelToTile(new Point(x - hw, y - hh));
+        const topRight: Tile = this.convertPixelToTile(new Point(x + hw, y - hh));
+        const bottomLeft: Tile = this.convertPixelToTile(new Point(x - hw, y + hh));
+        const bottomRight: Tile = this.convertPixelToTile(new Point(x + hw, y + hh));
+        const ggrid = grid;
+        if (
+            !ggrid.isClear(topLeft) ||
+            !ggrid.isClear(topRight) ||
+            !ggrid.isClear(bottomLeft) ||
+            !ggrid.isClear(bottomRight)
+        ) {
+            this.container.x -= (delta * this.vx);
+            this.container.y -= (delta * this.vy);
+        }
+    }
+
+    convertPixelToTile(pixel: Point) {
+        return new Tile(Math.floor(pixel.x / Grid.TILE_SIZE), Math.floor(pixel.y / Grid.TILE_SIZE));
     }
 }
 
