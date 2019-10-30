@@ -68,7 +68,10 @@ class Grid {
         events.emit(Events.GRID_INITIALIZED);
     }
 
-    getNewPathsRow(row: number) {
+    getPathsRow(row: number) {
+        if (this.gridPath[row]) {
+            return this.gridPath[row];
+        }
         const currentRowArray: TilesPaths[] = this.getPathRowArray(row);
         this.gridPath.unshift(currentRowArray);
         return currentRowArray;
@@ -79,14 +82,31 @@ class Grid {
             return this.gridObstacles[row];
         }
         let currentRowArray: TilesObstacles[] = [];
+        const paths: TilesPaths[] = this.getPathsRow(row);
         for (let column = 0; column < this.columns; ++column) {
-            currentRowArray.push(Math.random() < 0.1 ? TilesObstacles.ROCK : TilesObstacles.CLEAR);
+            let obstacleChance = 0;
+            if (row < 5) {
+                obstacleChance = 0.5;
+            }
+            if (paths[column] === TilesPaths.GRASS) {
+                currentRowArray.push(Math.random() < obstacleChance ? TilesObstacles.ROCK : TilesObstacles.CLEAR);
+            } else {
+                currentRowArray.push(TilesObstacles.CLEAR);
+            }
         }
         this.gridObstacles[row] = currentRowArray;
         return currentRowArray;
     }
 
-    getPathRowArray(row: number) {
+    getTileMatrix() {
+        return this.gridPath;
+    }
+
+    isClear(tile: Tile) {
+        return this.getObstaclesRowArray(tile.row)[tile.column] === TilesObstacles.CLEAR;
+    }
+
+    private getPathRowArray(row: number) {
         if (row + 3 <= this.lastRowTurned) {
             this.previousLeftPathEdge = this.currentLeftPathEdge;
             this.currentLeftPathEdge = this.getRandomLeftPathEdge();
@@ -148,13 +168,7 @@ class Grid {
         return currentRowArray;
     }
 
-    getTileMatrix() {
-        return this.gridPath;
-    }
 
-    isClear(tile: Tile) {
-        return this.getObstaclesRowArray(tile.row)[tile.column] === TilesObstacles.CLEAR;
-    }
 }
 
 const columns = Math.ceil(window.innerWidth / Grid.TILE_SIZE);

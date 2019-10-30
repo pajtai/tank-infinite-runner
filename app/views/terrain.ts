@@ -24,7 +24,7 @@ import {Tank} from './Tank';
 import {CameraView} from './CameraView';
 
 class Terrain {
-    private readonly vy: number = 0.01;
+    private readonly vy: number = 0.04;
     private readonly terrain: Container;
     private numRows: number = 0;
     private screenRows: number = 0;
@@ -122,7 +122,7 @@ class Terrain {
         if (this.terrain.y > (this.numRows - this.screenRows) * Grid.TILE_SIZE) {
             this.numRows += 1;
             const rowNumber = this.screenRows - this.numRows;
-            const row = grid.getNewPathsRow(rowNumber);
+            const row = grid.getPathsRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
             const obstacles: TilesObstacles[] = grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));

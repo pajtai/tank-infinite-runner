@@ -16,6 +16,7 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Tank dies if it scrolls off the bottom
 * [x] Walls that tank cannot move around
 * [ ] More exact collisions (look at size of sprites in grid)
+* [ ] Game over text
 * [ ] Tank turns in direction it's going
 * [ ] Tanks moves in direction it's pointing and there is a limit to how quickly it spins
 * [ ] Tank can shoot (arrows to move w,a,s,d to shoot - diagonal shooting too)
