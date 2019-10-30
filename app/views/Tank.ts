@@ -93,6 +93,8 @@ class Tank {
         this.container.x += (delta * this.vx);
         this.container.y += (delta * this.vy);
 
+        this.container.rotation = Math.atan2(this.vy, this.vx);
+
         const x = this.hitContainer.x + this.container.x;
         const y = this.hitContainer.y + this.container.y;
         const hw = this.hitContainer.height/2;
