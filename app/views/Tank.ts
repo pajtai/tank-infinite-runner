@@ -1,4 +1,4 @@
-import {Container, Point, Sprite} from 'pixi.js';
+import {Container, Graphics, Point, Sprite} from 'pixi.js';
 
 import * as base from '../images/towerDefense_tile269.png';
 import * as turret from '../images/towerDefense_tile292.png';
@@ -9,6 +9,7 @@ import {grid, Grid, Tile} from '../collections/grid';
 
 class Tank {
     public readonly container: Container;
+    public readonly hitContainer: Container;
 
     private readonly base: Sprite;
     private readonly turret: Sprite;
@@ -30,6 +31,16 @@ class Tank {
 
         this.container.addChild(this.base);
         this.container.addChild(this.turret);
+
+        const square = new Graphics();
+        square
+            .moveTo(0, 0)
+            .beginFill(0xafffaf, 0)
+            .drawRect(-25, -17, 53, 35);
+        square.x = 0;
+        square.y = 0;
+        this.hitContainer = square;
+        this.container.addChild(square);
 
         this.movement = this.movement.bind(this);
         this.tick = this.tick.bind(this);
@@ -82,10 +93,10 @@ class Tank {
         this.container.x += (delta * this.vx);
         this.container.y += (delta * this.vy);
 
-        const x = this.container.x;
-        const y = this.container.y;
-        const hw = this.container.width/2 - 3;
-        const hh = this.container.height/2 - 3;
+        const x = this.hitContainer.x + this.container.x;
+        const y = this.hitContainer.y + this.container.y;
+        const hw = this.hitContainer.height/2 - 6;
+        const hh = this.hitContainer.height/2;
 
         // console.log(x, y);
         const topLeft: Tile = this.convertPixelToTile(new Point(x - hw, y - hh));

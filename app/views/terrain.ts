@@ -18,7 +18,7 @@ import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png
 import {events, Events} from '../events';
 import {grid, Grid, TilesObstacles, TilesPaths} from '../collections/grid';
 import {app} from '../app';
-import {Container} from 'pixi.js';
+import {Container, Graphics} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
 import {Tank} from './Tank';
 import {CameraView} from './CameraView';
@@ -113,6 +113,14 @@ class Terrain {
         }
         if (pattern !== null) {
             this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
+            // const rock = new Graphics();
+            // rock
+            //     .moveTo(0, 0)
+            //     .beginFill(0xffafff, 0.4)
+            //     .drawRect(5, 9, 53, 46);
+            // rock.x =  column * Grid.TILE_SIZE;
+            // rock.y = rowNumber * Grid.TILE_SIZE;
+            // this.terrain.addChild(rock);
         }
     }
 
