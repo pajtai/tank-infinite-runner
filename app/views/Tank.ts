@@ -13,6 +13,7 @@ class Tank {
 
     private readonly base: Sprite;
     private readonly turret: Sprite;
+    private turretRotation = -Math.PI/2;
 
     private vx: number = 0;
     private vy: number = 0;
@@ -20,7 +21,6 @@ class Tank {
 
     constructor(x: number, y: number) {
         this.container = new Container();
-        this.container.rotation = Math.PI * 1.5;
         this.container.x = x;
         this.container.y = y;
 
@@ -29,8 +29,10 @@ class Tank {
         this.turret = createSpriteFromImage(turret, 0, 0);
         this.turret.anchor.set(0.5, 0.5);
 
+        this.base.rotation = -Math.PI / 2;
         this.container.addChild(this.base);
         this.container.addChild(this.turret);
+        this.turret.rotation = -Math.PI / 2;
 
         const square = new Graphics();
         square
@@ -83,17 +85,30 @@ class Tank {
             case Directions.STOP_DOWN:
                 this.vy = 0;
                 break;
+            case Directions.SHOOT_UP:
+            case Directions.SHOOT_RIGHT:
+            case Directions.SHOOT_DOWN:
+            case Directions.SHOOT_LEFT:
+                this.shoot(direction);
+                break;
         }
     }
 
     tick(delta: number) {
+        /**
+         *      -1.5
+         *       |
+         * 3.14 - - 0
+         *       |
+         *      1.5
+         */
         if (!this.vx && !this.vy) {
             return;
         }
         this.container.x += (delta * this.vx);
         this.container.y += (delta * this.vy);
 
-        this.container.rotation = Math.atan2(this.vy, this.vx);
+        this.container.rotation = Math.atan2(this.vy, this.vx) + Math.PI/2;
 
         const x = this.hitContainer.x + this.container.x;
         const y = this.hitContainer.y + this.container.y;
@@ -115,10 +130,32 @@ class Tank {
             this.container.x -= (delta * this.vx);
             this.container.y -= (delta * this.vy);
         }
+        this.turret.rotation = this.turretRotation - this.container.rotation;
     }
 
     convertPixelToTile(pixel: Point) {
         return new Tile(Math.floor(pixel.x / Grid.TILE_SIZE), Math.floor(pixel.y / Grid.TILE_SIZE));
+    }
+
+    private shoot(direction: Directions.SHOOT_LEFT | Directions.SHOOT_UP | Directions.SHOOT_RIGHT | Directions.SHOOT_DOWN) {
+       let rotation = 0;
+       const adjust = 0;
+       switch (direction) {
+           case Directions.SHOOT_UP:
+                rotation = -Math.PI / 2 + adjust;
+                break;
+           case Directions.SHOOT_RIGHT:
+                rotation = adjust;
+                break;
+           case Directions.SHOOT_DOWN:
+                rotation = Math.PI / 2 + adjust;
+                break;
+           case Directions.SHOOT_LEFT:
+                rotation = Math.PI + adjust;
+                break;
+       }
+       this.turretRotation = rotation;
+       this.turret.rotation = this.turretRotation - this.container.rotation;
     }
 }
 

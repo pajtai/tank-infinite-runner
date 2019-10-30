@@ -15,11 +15,11 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Tank can't exit screen
 * [x] Tank dies if it scrolls off the bottom
 * [x] Walls that tank cannot move around
-* [ ] More exact collisions (look at size of sprites in grid)
-* [ ] Game over text
-* [ ] Tank turns in direction it's going
-* [ ] Tanks moves in direction it's pointing and there is a limit to how quickly it spins
+* [x] More exact collisions (look at size of sprites in grid)
+* [x] Tank turns in direction it's going
 * [ ] Tank can shoot (arrows to move w,a,s,d to shoot - diagonal shooting too)
+* [ ] Game over text
+* [ ] Tanks moves in direction it's pointing and there is a limit to how quickly it spins
 * [ ] Tank can destroy walls
 * [ ] Tank move faster on path, slower on grass
 * [ ] Towers that shoot at tank

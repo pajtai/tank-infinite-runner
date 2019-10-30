@@ -8,7 +8,11 @@ enum Directions {
     STOP_LEFT,
     STOP_UP,
     STOP_RIGHT,
-    STOP_DOWN
+    STOP_DOWN,
+    SHOOT_LEFT,
+    SHOOT_UP,
+    SHOOT_RIGHT,
+    SHOOT_DOWN
 }
 
 class UserInteraction {
@@ -41,6 +45,19 @@ class UserInteraction {
             case 'ArrowDown':
                 direction = Directions.GO_DOWN;
                 break;
+            case 'w':
+                direction = Directions.SHOOT_UP;
+                break;
+            case 'd':
+                direction = Directions.SHOOT_RIGHT;
+                break;
+            case 's':
+                direction = Directions.SHOOT_DOWN;
+                break;
+            case 'a':
+                direction = Directions.SHOOT_LEFT;
+                break
+
         }
         if (direction !== null) {
             events.emit(Events.MOVEMENT, direction);
