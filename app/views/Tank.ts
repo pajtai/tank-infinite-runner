@@ -36,7 +36,7 @@ class Tank {
         square
             .moveTo(0, 0)
             .beginFill(0xafffaf, 0)
-            .drawRect(-25, -17, 53, 35);
+            .drawRect(-25, -16, 40, 26);
         square.x = 0;
         square.y = 0;
         this.hitContainer = square;
@@ -95,8 +95,8 @@ class Tank {
 
         const x = this.hitContainer.x + this.container.x;
         const y = this.hitContainer.y + this.container.y;
-        const hw = this.hitContainer.height/2 - 6;
-        const hh = this.hitContainer.height/2;
+        const hw = this.hitContainer.height/2;
+        const hh = this.hitContainer.width/2;
 
         // console.log(x, y);
         const topLeft: Tile = this.convertPixelToTile(new Point(x - hw, y - hh));
