@@ -100,8 +100,8 @@ class Grid {
     }
 
     shoot(tile: Tile) {
-        this.gridObstacles[tile.column][tile.row] = TilesObstacles.CLEAR;
-        events.emit(Events.GRID_UPDATE, tile);
+            this.gridObstacles[tile.row][tile.column] = TilesObstacles.CLEAR;
+            events.emit(Events.GRID_UPDATE, tile);
     }
 
     getTileMatrix() {

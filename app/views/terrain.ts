@@ -26,8 +26,8 @@ import {Bullet} from './Bullet';
 
 // TODO: this class is too big
 class Terrain {
-    private readonly vy: number = 0.04;
     private readonly terrain: Container;
+    private vy: number = 0.04;
     private numRows: number = 0;
     private screenRows: number = 0;
     private tank: Tank;
