@@ -18,7 +18,7 @@ import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png
 import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, Tile, TilesObstacles, TilesPaths} from '../collections/grid';
 import {app} from '../app';
-import {Container} from 'pixi.js';
+import {Container, Text} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
 import {Tank} from './Tank';
 import {cameraView} from './CameraView';
@@ -42,16 +42,26 @@ class Terrain {
 
         this.tick = this.tick.bind(this);
         this.shoot = this.shoot.bind(this);
+        this.gameOver = this.gameOver.bind(this);
         this.gridUpdate = this.gridUpdate.bind(this);
 
         events.on(Events.TICK, this.tick);
         events.on(Events.SHOOT, this.shoot);
+        events.on(Events.GAME_OVER, this.gameOver);
         events.on(Events.GRID_UPDATE, this.gridUpdate);
     }
 
     start() {
         this.gridInitialized = this.gridInitialized.bind(this);
         events.on(Events.GRID_INITIALIZED, this.gridInitialized);
+    }
+
+    gameOver() {
+        const text = new Text('Game Over', {fill: 0xFF8811, fontFamily: 'Helvetica', fontSize: '40px'});
+        text.anchor.set(0.5, 0.5);
+        text.x = window.innerWidth / 2;
+        text.y = window.innerHeight / 2;
+        app.stage.addChild(text);
     }
 
     gridInitialized() {
