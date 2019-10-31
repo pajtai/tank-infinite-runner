@@ -15,14 +15,16 @@ import * as PATH_RIGHT_TURN_UPPER_BIG from '../images/towerDefense_tile003.png';
 import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png';
 import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
 
-import {events, Events} from '../events';
+import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, TilesObstacles, TilesPaths} from '../collections/grid';
 import {app} from '../app';
-import {Container, Graphics} from 'pixi.js';
+import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
 import {Tank} from './Tank';
 import {CameraView} from './CameraView';
+import {Bullet} from './Bullet';
 
+// TODO: this class is too big
 class Terrain {
     private readonly vy: number = 0.04;
     private readonly terrain: Container;
@@ -32,12 +34,16 @@ class Terrain {
     private tank: Tank;
 
     constructor() {
-        this.tick = this.tick.bind(this);
         this.terrain = new Container();
         this.terrain.x = this.terrain.y = 0;
         this.cameraView = new CameraView(0, 0, window.innerWidth, window.innerHeight);
         app.stage.addChild(this.terrain);
+
+        this.tick = this.tick.bind(this);
+        this.shoot = this.shoot.bind(this);
+
         events.on(Events.TICK, this.tick);
+        events.on(Events.SHOOT, this.shoot);
     }
 
     start() {
@@ -141,6 +147,12 @@ class Terrain {
         if (!this.cameraView.doesContain(this.tank)) {
             events.emit(Events.GAME_OVER);
         }
+    }
+
+    shoot(initial: EventsShoot) {
+        console.log('boom');
+        const bullet = new Bullet(initial);
+        bullet.addToParent(this.terrain);
     }
 }
 

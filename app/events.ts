@@ -7,7 +7,20 @@ enum Events {
     GAME_OVER = 'game-over',
     GRID_INITIALIZED = 'grid-update',
     MOVEMENT = 'movement',
+    SHOOT = 'shoot',
     TICK = 'tick'
 }
 
-export { events, Events };
+class EventsShoot {
+    public readonly x: number;
+    public readonly y: number;
+    public readonly trajectory: number;
+
+    constructor(x: number, y: number, trajectory: number) {
+        this.x = x;
+        this.y = y;
+        this.trajectory = trajectory;
+    }
+}
+
+export { events, Events, EventsShoot };

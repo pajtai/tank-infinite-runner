@@ -36,6 +36,7 @@ class Tile {
 // TODO: always check that there is a pass through
 class Grid {
     static TILE_SIZE: number = 64;
+    static OBSTCALE_CHANCE: number = 0.1;
     private readonly columns: number;
     private readonly rows: number;
     private readonly gridPath: TilesPaths[][];
@@ -86,7 +87,7 @@ class Grid {
         for (let column = 0; column < this.columns; ++column) {
             let obstacleChance = 0;
             if (row < 5) {
-                obstacleChance = 0.5;
+                obstacleChance = Grid.OBSTCALE_CHANCE;
             }
             if (paths[column] === TilesPaths.GRASS) {
                 currentRowArray.push(Math.random() < obstacleChance ? TilesObstacles.ROCK : TilesObstacles.CLEAR);

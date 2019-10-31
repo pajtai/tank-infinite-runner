@@ -3,7 +3,7 @@ import {Container, Graphics, Point, Sprite} from 'pixi.js';
 import * as base from '../images/towerDefense_tile269.png';
 import * as turret from '../images/towerDefense_tile292.png';
 import {createSpriteFromImage} from '../utils';
-import {Events, events} from '../events';
+import {Events, events, EventsShoot} from '../events';
 import {Directions} from '../user-interaction';
 import {grid, Grid, Tile} from '../collections/grid';
 
@@ -154,8 +154,11 @@ class Tank {
                 rotation = Math.PI + adjust;
                 break;
        }
+
        this.turretRotation = rotation;
        this.turret.rotation = this.turretRotation - this.container.rotation;
+
+       events.emit(Events.SHOOT, new EventsShoot(this.container.x - Grid.TILE_SIZE/2    , this.container.y - Grid.TILE_SIZE/2, rotation - adjust));
     }
 }
 
