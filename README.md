@@ -17,10 +17,14 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Walls that tank cannot move around
 * [x] More exact collisions (look at size of sprites in grid)
 * [x] Tank turns in direction it's going
-* [ ] Tank can shoot (arrows to move w,a,s,d to shoot - diagonal shooting too)
+* [x] Tank can shoot (arrows to move w,a,s,d to shoot)
+* [ ] Tank can destroy walls
+* [ ] Restrict tank movement off the screen left, right, up - do not die
+* [ ] Scroll should speed up
+* [ ] Points for survival + destroying walls
+* [ ] Diagonal shooting
 * [ ] Game over text
 * [ ] Tanks moves in direction it's pointing and there is a limit to how quickly it spins
-* [ ] Tank can destroy walls
 * [ ] Tank move faster on path, slower on grass
 * [ ] Towers that shoot at tank
 * [ ] Health is displayed and you die if it runs out

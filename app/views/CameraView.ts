@@ -1,9 +1,10 @@
-import {Tank} from './Tank';
+import {Container} from 'pixi.js';
+
 import {isBetweenInclusive} from '../utils';
 
 class CameraView {
-    private x1: number;
-    private x2: number;
+    private readonly x1: number;
+    private readonly x2: number;
     private y1: number;
     private y2: number;
     private readonly width: number;
@@ -25,11 +26,13 @@ class CameraView {
     }
 
     // Tank is center anchored
-    doesContain(tank: Tank) {
-        const x = tank.container.x;
-        const y = tank.container.y;
+    doesContain(container: Container) {
+        const x = container.x;
+        const y = container.y;
         return isBetweenInclusive(x, this.x1, this.x2) && isBetweenInclusive(y, this.y1, this.y2);
     }
 }
 
-export {CameraView};
+
+const cameraView = new CameraView(0, 0, window.innerWidth, window.innerHeight);
+export {cameraView};

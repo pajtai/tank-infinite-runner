@@ -16,12 +16,12 @@ import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png'
 import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
 
 import {events, Events, EventsShoot} from '../events';
-import {grid, Grid, TilesObstacles, TilesPaths} from '../collections/grid';
+import {grid, Grid, Tile, TilesObstacles, TilesPaths} from '../collections/grid';
 import {app} from '../app';
 import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
 import {Tank} from './Tank';
-import {CameraView} from './CameraView';
+import {cameraView} from './CameraView';
 import {Bullet} from './Bullet';
 
 // TODO: this class is too big
@@ -30,20 +30,23 @@ class Terrain {
     private readonly terrain: Container;
     private numRows: number = 0;
     private screenRows: number = 0;
-    private readonly cameraView: CameraView;
     private tank: Tank;
+    private readonly obstacleGrid: Container[][];
 
     constructor() {
         this.terrain = new Container();
         this.terrain.x = this.terrain.y = 0;
-        this.cameraView = new CameraView(0, 0, window.innerWidth, window.innerHeight);
         app.stage.addChild(this.terrain);
+
+        this.obstacleGrid = [];
 
         this.tick = this.tick.bind(this);
         this.shoot = this.shoot.bind(this);
+        this.gridUpdate = this.gridUpdate.bind(this);
 
         events.on(Events.TICK, this.tick);
         events.on(Events.SHOOT, this.shoot);
+        events.on(Events.GRID_UPDATE, this.gridUpdate);
     }
 
     start() {
@@ -111,6 +114,12 @@ class Terrain {
         this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
+    gridUpdate(tile: Tile) {
+        if (this.obstacleGrid[tile.row] && this.obstacleGrid[tile.row][tile.column]) {
+            this.obstacleGrid[tile.row][tile.column].destroy();
+        }
+    }
+
     addObstacleToTerrain(tile: TilesObstacles, column: number, rowNumber: number) {
         let pattern: TilesObstacles = null;
         switch (tile) {
@@ -118,21 +127,18 @@ class Terrain {
                 pattern = ROCK;
         }
         if (pattern !== null) {
-            this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
-            // const rock = new Graphics();
-            // rock
-            //     .moveTo(0, 0)
-            //     .beginFill(0xffafff, 0.4)
-            //     .drawRect(5, 9, 53, 46);
-            // rock.x =  column * Grid.TILE_SIZE;
-            // rock.y = rowNumber * Grid.TILE_SIZE;
-            // this.terrain.addChild(rock);
+            const obstacle = createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE);
+            this.terrain.addChild(obstacle);
+            if (!this.obstacleGrid[rowNumber]) {
+                this.obstacleGrid[rowNumber] = [];
+            }
+            this.obstacleGrid[rowNumber][column] = obstacle;
         }
     }
 
     tick(delta: number) {
         this.terrain.y += (delta * this.vy);
-        this.cameraView.updateTopBoundary(-this.terrain.y);
+        cameraView.updateTopBoundary(-this.terrain.y);
         if (this.terrain.y > (this.numRows - this.screenRows) * Grid.TILE_SIZE) {
             this.numRows += 1;
             const rowNumber = this.screenRows - this.numRows;
@@ -144,13 +150,12 @@ class Terrain {
             this.tank.removeFromParent(this.terrain);
             this.tank.addToParent(this.terrain);
         }
-        if (!this.cameraView.doesContain(this.tank)) {
+        if (!cameraView.doesContain(this.tank.container)) {
             events.emit(Events.GAME_OVER);
         }
     }
 
     shoot(initial: EventsShoot) {
-        console.log('boom');
         const bullet = new Bullet(initial);
         bullet.addToParent(this.terrain);
     }

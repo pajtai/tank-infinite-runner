@@ -115,17 +115,15 @@ class Tank {
         const hw = this.hitContainer.height/2;
         const hh = this.hitContainer.width/2;
 
-        // console.log(x, y);
         const topLeft: Tile = this.convertPixelToTile(new Point(x - hw, y - hh));
         const topRight: Tile = this.convertPixelToTile(new Point(x + hw, y - hh));
         const bottomLeft: Tile = this.convertPixelToTile(new Point(x - hw, y + hh));
         const bottomRight: Tile = this.convertPixelToTile(new Point(x + hw, y + hh));
-        const ggrid = grid;
         if (
-            !ggrid.isClear(topLeft) ||
-            !ggrid.isClear(topRight) ||
-            !ggrid.isClear(bottomLeft) ||
-            !ggrid.isClear(bottomRight)
+            !grid.isClear(topLeft) ||
+            !grid.isClear(topRight) ||
+            !grid.isClear(bottomLeft) ||
+            !grid.isClear(bottomRight)
         ) {
             this.container.x -= (delta * this.vx);
             this.container.y -= (delta * this.vy);
@@ -158,7 +156,7 @@ class Tank {
        this.turretRotation = rotation;
        this.turret.rotation = this.turretRotation - this.container.rotation;
 
-       events.emit(Events.SHOOT, new EventsShoot(this.container.x - Grid.TILE_SIZE/2    , this.container.y - Grid.TILE_SIZE/2, rotation - adjust));
+       events.emit(Events.SHOOT, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
     }
 }
 

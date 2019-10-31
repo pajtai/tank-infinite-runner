@@ -5,7 +5,8 @@ const events = new EventsEmitter();
 
 enum Events {
     GAME_OVER = 'game-over',
-    GRID_INITIALIZED = 'grid-update',
+    GRID_INITIALIZED = 'grid-initialized',
+    GRID_UPDATE = 'grid-update',
     MOVEMENT = 'movement',
     SHOOT = 'shoot',
     TICK = 'tick'
