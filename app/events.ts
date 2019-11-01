@@ -8,6 +8,8 @@ enum Events {
     GRID_INITIALIZED = 'grid-initialized',
     GRID_UPDATE = 'grid-update',
     MOVEMENT = 'movement',
+    SCORE_INCREMENT = 'score-increment',
+    SCORE_TOTAL = 'score-tota',
     SHOOT = 'shoot',
     TICK = 'tick'
 }

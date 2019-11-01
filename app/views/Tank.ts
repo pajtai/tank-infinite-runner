@@ -6,6 +6,7 @@ import {createSpriteFromImage} from '../utils';
 import {Events, events, EventsShoot} from '../events';
 import {Directions} from '../user-interaction';
 import {grid, Grid, Tile} from '../collections/grid';
+import {Points} from '../models/Score';
 
 class Tank {
     public readonly container: Container;
@@ -157,6 +158,7 @@ class Tank {
        this.turret.rotation = this.turretRotation - this.container.rotation;
 
        events.emit(Events.SHOOT, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
+       events.emit(Events.SCORE_INCREMENT, Points.SHOT_FIRED);
     }
 }
 

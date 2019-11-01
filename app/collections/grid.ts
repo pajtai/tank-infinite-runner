@@ -1,6 +1,7 @@
 import {Events, events} from '../events';
 
 import { randomIntFromInterval } from '../utils';
+import {Points} from '../models/Score';
 
 enum TilesPaths {
     GRASS,
@@ -102,6 +103,7 @@ class Grid {
     shoot(tile: Tile) {
             this.gridObstacles[tile.row][tile.column] = TilesObstacles.CLEAR;
             events.emit(Events.GRID_UPDATE, tile);
+            events.emit(Events.SCORE_INCREMENT, Points.DESTROY_ROCK);
     }
 
     getTileMatrix() {

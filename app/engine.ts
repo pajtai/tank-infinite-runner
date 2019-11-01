@@ -1,6 +1,8 @@
 import { app } from './app';
 import { events, Events } from './events';
 import { Time } from './models/time';
+import {Score} from './models/score';
+import {ScoreKeeper} from './views/score-keeper';
 
 enum State {
     PLAYING,
@@ -20,6 +22,8 @@ class Engine {
 
     start() {
         this.state = State.PLAYING;
+        new Score();
+        new ScoreKeeper();
         document.body.appendChild(app.view);
 
         app.ticker.add(() => {
