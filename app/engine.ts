@@ -1,8 +1,9 @@
 import { app } from './app';
 import { events, Events } from './events';
 import { Time } from './models/time';
-import {Score} from './models/score';
-import {ScoreKeeper} from './views/score-keeper';
+import {Score} from './models/Score';
+import {ScoreKeeper} from './views/ScoreKeeper';
+import {GameOver} from './views/GameOver';
 
 enum State {
     PLAYING,
@@ -24,6 +25,7 @@ class Engine {
         this.state = State.PLAYING;
         new Score();
         new ScoreKeeper();
+        new GameOver();
         document.body.appendChild(app.view);
 
         app.ticker.add(() => {
@@ -37,7 +39,6 @@ class Engine {
     }
 
     gameOver() {
-        console.log('game over');
         this.state = State.STOPPED;
     }
 }

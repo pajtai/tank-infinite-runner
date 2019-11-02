@@ -18,20 +18,19 @@ import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png
 import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, Tile, TilesObstacles, TilesPaths} from '../collections/grid';
 import {app} from '../app';
-import {Container, Text} from 'pixi.js';
+import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
-import {Tank} from './Tank';
+import {tank} from './Tank';
 import {cameraView} from './CameraView';
 import {Bullet} from './Bullet';
 import {Points} from '../models/Score';
 
 // TODO: this class is too big
 class Terrain {
-    private readonly terrain: Container;
+    public readonly terrain: Container;
     private vy: number = 0.04;
     private numRows: number = 0;
     private screenRows: number = 0;
-    private tank: Tank;
     private readonly obstacleGrid: Container[][];
 
     constructor() {
@@ -39,30 +38,22 @@ class Terrain {
         this.terrain.x = this.terrain.y = 0;
         app.stage.addChild(this.terrain);
 
+        tank.addToParent(this.terrain);
+
         this.obstacleGrid = [];
 
         this.tick = this.tick.bind(this);
         this.shoot = this.shoot.bind(this);
-        this.gameOver = this.gameOver.bind(this);
         this.gridUpdate = this.gridUpdate.bind(this);
 
         events.on(Events.TICK, this.tick);
         events.on(Events.SHOOT, this.shoot);
-        events.on(Events.GAME_OVER, this.gameOver);
         events.on(Events.GRID_UPDATE, this.gridUpdate);
     }
 
     start() {
         this.gridInitialized = this.gridInitialized.bind(this);
         events.on(Events.GRID_INITIALIZED, this.gridInitialized);
-    }
-
-    gameOver() {
-        const text = new Text('Game Over', {fill: 0xFF8811, fontFamily: 'Helvetica', fontSize: '40px'});
-        text.anchor.set(0.5, 0.5);
-        text.x = window.innerWidth / 2;
-        text.y = window.innerHeight / 2;
-        app.stage.addChild(text);
     }
 
     gridInitialized() {
@@ -73,9 +64,6 @@ class Terrain {
             const obstacles: TilesObstacles[] = grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));
         });
-        // TODO: move tank addition to a more appropriate place
-        this.tank = new Tank(64, 600);
-        this.tank.addToParent(this.terrain);
     }
 
     addTileToTerrain(tile: TilesPaths, column: number, rowNumber: number) {
@@ -159,11 +147,8 @@ class Terrain {
             const obstacles: TilesObstacles[] = grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));
             // Make sure tank show up on top
-            this.tank.removeFromParent(this.terrain);
-            this.tank.addToParent(this.terrain);
-        }
-        if (!cameraView.doesContain(this.tank.container)) {
-            events.emit(Events.GAME_OVER);
+            tank.removeFromParent(this.terrain);
+            tank.addToParent(this.terrain);
         }
     }
 

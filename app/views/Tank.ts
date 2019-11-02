@@ -7,6 +7,7 @@ import {Events, events, EventsShoot} from '../events';
 import {Directions} from '../user-interaction';
 import {grid, Grid, Tile} from '../collections/grid';
 import {Points} from '../models/Score';
+import {cameraView} from './CameraView';
 
 class Tank {
     public readonly container: Container;
@@ -103,6 +104,9 @@ class Tank {
          *       |
          *      1.5
          */
+        if (!cameraView.doesContain(this.container)) {
+            events.emit(Events.GAME_OVER);
+        }
         if (!this.vx && !this.vy) {
             return;
         }
@@ -162,4 +166,6 @@ class Tank {
     }
 }
 
-export { Tank };
+const tank = new Tank(64, 600);
+
+export { tank };

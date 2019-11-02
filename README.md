@@ -19,6 +19,8 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Tank turns in direction it's going
 * [x] Tank can shoot (arrows to move w,a,s,d to shoot)
 * [x] Tank can destroy walls
+* [ ] Muzzle flash
+* [ ] Rock explosion
 * [ ] High score mechanism
 * [ ] Restrict tank movement off the screen left, right, up - do not die
 * [ ] Scroll should speed up
