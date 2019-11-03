@@ -1,9 +1,9 @@
 import { app } from './app';
 import { events, Events } from './events';
 import { Time } from './models/time';
-import {Score} from './models/Score';
 import {ScoreKeeper} from './views/ScoreKeeper';
 import {GameOver} from './views/GameOver';
+import {Score} from './models/Score';
 
 enum State {
     PLAYING,
@@ -23,8 +23,8 @@ class Engine {
 
     start() {
         this.state = State.PLAYING;
-        new Score();
         new ScoreKeeper();
+        new Score();
         new GameOver();
         document.body.appendChild(app.view);
 

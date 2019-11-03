@@ -6,8 +6,8 @@ import {createSpriteFromImage} from '../utils';
 import {Events, events, EventsShoot} from '../events';
 import {Directions} from '../user-interaction';
 import {grid, Grid, Tile} from '../collections/grid';
-import {Points} from '../models/Score';
-import {cameraView} from './CameraView';
+import {Boundary, cameraView} from './CameraView';
+import {Points} from '../models/Points';
 
 class Tank {
     public readonly container: Container;
@@ -104,7 +104,8 @@ class Tank {
          *       |
          *      1.5
          */
-        if (!cameraView.doesContain(this.container)) {
+        let offCamera: Boundary = cameraView.offCamera(this.container);
+        if (offCamera.bottom) {
             events.emit(Events.GAME_OVER);
         }
         if (!this.vx && !this.vy) {
@@ -120,6 +121,7 @@ class Tank {
         const hw = this.hitContainer.height/2;
         const hh = this.hitContainer.width/2;
 
+        offCamera = cameraView.offCamera(this.container);
         const topLeft: Tile = this.convertPixelToTile(new Point(x - hw, y - hh));
         const topRight: Tile = this.convertPixelToTile(new Point(x + hw, y - hh));
         const bottomLeft: Tile = this.convertPixelToTile(new Point(x - hw, y + hh));
@@ -128,7 +130,10 @@ class Tank {
             !grid.isClear(topLeft) ||
             !grid.isClear(topRight) ||
             !grid.isClear(bottomLeft) ||
-            !grid.isClear(bottomRight)
+            !grid.isClear(bottomRight) ||
+            offCamera.top ||
+            offCamera.right ||
+            offCamera.left
         ) {
             this.container.x -= (delta * this.vx);
             this.container.y -= (delta * this.vy);
@@ -162,7 +167,7 @@ class Tank {
        this.turret.rotation = this.turretRotation - this.container.rotation;
 
        events.emit(Events.SHOOT, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
-       events.emit(Events.SCORE_INCREMENT, Points.SHOT_FIRED);
+       events.emit(Events.SCORE_INCREMENT_POINTS, Points.SHOT_FIRED);
     }
 }
 

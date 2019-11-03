@@ -1,7 +1,8 @@
 import {Events, events} from '../events';
 
 import { randomIntFromInterval } from '../utils';
-import {Points} from '../models/Score';
+import {Points} from '../models/Points';
+import {Levels} from '../models/Levels';
 
 enum TilesPaths {
     GRASS,
@@ -37,20 +38,24 @@ class Tile {
 // TODO: always check that there is a pass through
 class Grid {
     static TILE_SIZE: number = 64;
-    static OBSTACLE_CHANCE: number = 0.1;
     private readonly columns: number;
     private readonly rows: number;
-    private readonly gridPath: TilesPaths[][];
-    private readonly gridObstacles: TilesObstacles[][];
+    private readonly gridPath: TilesPaths[][] = [];
+    private readonly gridObstacles: TilesObstacles[][] = [];
     private currentLeftPathEdge: number;
     private previousLeftPathEdge: number;
     private lastRowTurned: number;
+    private _level: number = 0;
+    private _levels: Levels = new Levels();
 
     constructor(columns: number, rows: number) {
         this.columns = columns;
         this.rows = rows;
-        this.gridPath = [];
-        this.gridObstacles = [];
+        events.on(Events.SCORE_TOTAL_LEVEL, this.level);
+    }
+
+    level(level: number) {
+        this._level = level;
     }
 
     getRandomLeftPathEdge() {
@@ -88,7 +93,7 @@ class Grid {
         for (let column = 0; column < this.columns; ++column) {
             let obstacleChance = 0;
             if (row < 5) {
-                obstacleChance = Grid.OBSTACLE_CHANCE;
+                obstacleChance = this._levels.getLevel(this._level).ROCK;
             }
             if (paths[column] === TilesPaths.GRASS) {
                 currentRowArray.push(Math.random() < obstacleChance ? TilesObstacles.ROCK : TilesObstacles.CLEAR);
@@ -101,9 +106,14 @@ class Grid {
     }
 
     shoot(tile: Tile) {
-            this.gridObstacles[tile.row][tile.column] = TilesObstacles.CLEAR;
-            events.emit(Events.GRID_UPDATE, tile);
-            events.emit(Events.SCORE_INCREMENT, Points.DESTROY_ROCK);
+            const obstacle = this.gridObstacles[tile.row][tile.column];
+            switch (obstacle) {
+                case TilesObstacles.ROCK:
+                    this.gridObstacles[tile.row][tile.column] = TilesObstacles.CLEAR;
+                    events.emit(Events.GRID_UPDATE, tile);
+                    events.emit(Events.SCORE_INCREMENT_POINTS, Points.DESTROY_ROCK);
+                    break;
+            }
     }
 
     getTileMatrix() {

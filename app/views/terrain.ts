@@ -23,7 +23,7 @@ import {createSpriteFromImage} from '../utils';
 import {tank} from './Tank';
 import {cameraView} from './CameraView';
 import {Bullet} from './Bullet';
-import {Points} from '../models/Score';
+import {Points} from '../models/Points';
 
 // TODO: this class is too big
 class Terrain {
@@ -140,7 +140,8 @@ class Terrain {
         cameraView.updateTopBoundary(-this.terrain.y);
         if (this.terrain.y > (this.numRows - this.screenRows) * Grid.TILE_SIZE) {
             this.numRows += 1;
-            events.emit(Events.SCORE_INCREMENT, Points.NEW_ROW_ADDED);
+            events.emit(Events.SCORE_INCREMENT_POINTS, Points.NEW_ROW_ADDED);
+            events.emit(Events.SCORE_INCREMENT_MILES, Points.MILES_PER_ROW);
             const rowNumber = this.screenRows - this.numRows;
             const row = grid.getPathsRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));

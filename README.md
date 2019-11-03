@@ -19,17 +19,16 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Tank turns in direction it's going
 * [x] Tank can shoot (arrows to move w,a,s,d to shoot)
 * [x] Tank can destroy walls
+* [x] Restrict tank movement off the screen left, right, up - do not die
+* [x] Points for survival + destroying walls
+* [x] Game over text
+* [ ] Towers that shoot at tank
 * [ ] Muzzle flash
 * [ ] Rock explosion
 * [ ] High score mechanism
-* [ ] Restrict tank movement off the screen left, right, up - do not die
-* [ ] Scroll should speed up
-* [ ] Points for survival + destroying walls
 * [ ] Diagonal shooting
-* [ ] Game over text
 * [ ] Tanks moves in direction it's pointing and there is a limit to how quickly it spins
 * [ ] Tank move faster on path, slower on grass
-* [ ] Towers that shoot at tank
 * [ ] difficulty levels that increase with time (rock, rocks + towers)
 * [ ] Health is displayed and you die if it runs out
 * [ ] Tank can destroy towers
@@ -43,6 +42,7 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [ ] Airplanes
 * [ ] Enemy tanks
 * [ ] Enemy soldiers
+* [ ] Land mines
 
 ## Notes
 Items that require state are classes. The class is exported if needed or just the singleton if that makes sense. Functions that don't require state are in utility functions.

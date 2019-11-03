@@ -2,6 +2,13 @@ import {Container} from 'pixi.js';
 
 import {isBetweenInclusive} from '../utils';
 
+interface Boundary {
+    top: boolean,
+    right: boolean,
+    bottom: boolean,
+    left: boolean
+}
+
 class CameraView {
     private readonly x1: number;
     private readonly x2: number;
@@ -31,8 +38,19 @@ class CameraView {
         const y = container.y;
         return isBetweenInclusive(x, this.x1, this.x2) && isBetweenInclusive(y, this.y1, this.y2);
     }
+
+    offCamera(container: Container): Boundary {
+        const x = container.x;
+        const y = container.y;
+        return {
+            top: y < this.y1,
+            right: x > this.x2,
+            bottom: y > this.y2,
+            left: x < this.x1
+        };
+    }
 }
 
 
 const cameraView = new CameraView(0, 0, window.innerWidth, window.innerHeight);
-export {cameraView};
+export {cameraView, Boundary};
