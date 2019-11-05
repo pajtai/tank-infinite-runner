@@ -23,6 +23,7 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Points for survival + destroying walls
 * [x] Game over text
 * [ ] Towers that shoot at tank
+* [ ] Rocks take two shots and change shape after 1st
 * [ ] Muzzle flash
 * [ ] Rock explosion
 * [ ] High score mechanism

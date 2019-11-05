@@ -3,6 +3,9 @@ import {Events, events} from '../events';
 import { randomIntFromInterval } from '../utils';
 import {Points} from '../models/Points';
 import {Levels} from '../models/Levels';
+import {Rock} from '../views/Rock';
+import {View} from '../views/View';
+import {Tower} from '../views/Tower';
 
 enum TilesPaths {
     GRASS,
@@ -21,7 +24,8 @@ enum TilesPaths {
 }
 enum TilesObstacles {
     CLEAR,
-    ROCK
+    ROCK,
+    TOWER
 }
 
 class Tile {
@@ -40,17 +44,17 @@ class Grid {
     static TILE_SIZE: number = 64;
     private readonly columns: number;
     private readonly rows: number;
-    private readonly gridPath: TilesPaths[][] = [];
-    private readonly gridObstacles: TilesObstacles[][] = [];
+    private readonly grid1Ground: TilesPaths[][] = [];
+    private readonly grid2Obstacles: View[][] = [];
     private currentLeftPathEdge: number;
     private previousLeftPathEdge: number;
     private lastRowTurned: number;
-    private _level: number = 0;
-    private _levels: Levels = new Levels();
+    private _level: number = 1;
 
     constructor(columns: number, rows: number) {
         this.columns = columns;
         this.rows = rows;
+        this.level = this.level.bind(this);
         events.on(Events.SCORE_TOTAL_LEVEL, this.level);
     }
 
@@ -70,58 +74,68 @@ class Grid {
         // Fill from the bottom up
         for (let row = this.rows - 1; row >= 0; row--) {
             const currentPathRowArray: TilesPaths[] = this.getPathRowArray(row);
-            this.gridPath.unshift(currentPathRowArray);
+            this.grid1Ground.unshift(currentPathRowArray);
         }
         events.emit(Events.GRID_INITIALIZED);
     }
 
     getPathsRow(row: number) {
-        if (this.gridPath[row]) {
-            return this.gridPath[row];
+        if (this.grid1Ground[row]) {
+            return this.grid1Ground[row];
         }
         const currentRowArray: TilesPaths[] = this.getPathRowArray(row);
-        this.gridPath.unshift(currentRowArray);
+        this.grid1Ground.unshift(currentRowArray);
         return currentRowArray;
     }
 
     getObstaclesRowArray(row: number) {
-        if (this.gridObstacles[row]) {
-            return this.gridObstacles[row];
+        if (this.grid2Obstacles[row]) {
+            return this.grid2Obstacles[row];
         }
-        let currentRowArray: TilesObstacles[] = [];
+        let currentRowArray: View[] = [];
         const paths: TilesPaths[] = this.getPathsRow(row);
         for (let column = 0; column < this.columns; ++column) {
-            let obstacleChance = 0;
+            let rockChance = 0;
+            let towerChance = 0;
             if (row < 5) {
-                obstacleChance = this._levels.getLevel(this._level).ROCK;
+                const level = Levels.getLevel(this._level);
+                rockChance = level.ROCK;
+                towerChance = level.TOWER;
             }
             if (paths[column] === TilesPaths.GRASS) {
-                currentRowArray.push(Math.random() < obstacleChance ? TilesObstacles.ROCK : TilesObstacles.CLEAR);
+                currentRowArray.push(Math.random() < rockChance ? new Rock(column, row) : null);
+            } else if (this.isBigCorner(paths[column])) {
+                currentRowArray.push(Math.random() < towerChance ? new Tower(column, row): null);
             } else {
-                currentRowArray.push(TilesObstacles.CLEAR);
+                currentRowArray.push(null);
             }
         }
-        this.gridObstacles[row] = currentRowArray;
+        this.grid2Obstacles[row] = currentRowArray;
         return currentRowArray;
     }
 
     shoot(tile: Tile) {
-            const obstacle = this.gridObstacles[tile.row][tile.column];
-            switch (obstacle) {
-                case TilesObstacles.ROCK:
-                    this.gridObstacles[tile.row][tile.column] = TilesObstacles.CLEAR;
-                    events.emit(Events.GRID_UPDATE, tile);
-                    events.emit(Events.SCORE_INCREMENT_POINTS, Points.DESTROY_ROCK);
-                    break;
-            }
+        const obstacle = this.grid2Obstacles[tile.row][tile.column];
+        if (obstacle instanceof Rock) {
+            this.grid2Obstacles[tile.row][tile.column] = null;
+            obstacle.destroy();
+            events.emit(Events.SCORE_INCREMENT_POINTS, Points.DESTROY_ROCK);
+        }
+    }
+
+    isBigCorner(tile: TilesPaths) {
+        return tile === TilesPaths.PATH_LEFT_TURN_LOWER_BIG ||
+                tile === TilesPaths.PATH_LEFT_TURN_UPPER_BIG ||
+                tile === TilesPaths.PATH_RIGHT_TURN_LOWER_BIG ||
+                tile === TilesPaths.PATH_RIGHT_TURN_UPPER_BIG;
     }
 
     getTileMatrix() {
-        return this.gridPath;
+        return this.grid1Ground;
     }
 
     isClear(tile: Tile) {
-        return this.getObstaclesRowArray(tile.row)[tile.column] === TilesObstacles.CLEAR;
+        return this.getObstaclesRowArray(tile.row)[tile.column] === null;
     }
 
     private getPathRowArray(row: number) {

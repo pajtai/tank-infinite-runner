@@ -8,33 +8,31 @@ import {Directions} from '../user-interaction';
 import {grid, Grid, Tile} from '../collections/grid';
 import {Boundary, cameraView} from './CameraView';
 import {Points} from '../models/Points';
+import {View} from './View';
 
-class Tank {
-    public readonly container: Container;
+class Tank extends View {
     public readonly hitContainer: Container;
 
-    private readonly base: Sprite;
-    private readonly turret: Sprite;
-    private turretRotation = -Math.PI/2;
+    private readonly _base: Sprite;
+    private readonly _turret: Sprite;
+    private _turretRotation = -Math.PI/2;
 
-    private vx: number = 0;
-    private vy: number = 0;
-    private readonly speed: number = 0.2;
+    private _vx: number = 0;
+    private _vy: number = 0;
+    private readonly _speed: number = 0.2;
 
     constructor(x: number, y: number) {
-        this.container = new Container();
-        this.container.x = x;
-        this.container.y = y;
+        super(x, y);
 
-        this.base = createSpriteFromImage(base, 0, 0);
-        this.base.anchor.set(0.5, 0.5);
-        this.turret = createSpriteFromImage(turret, 0, 0);
-        this.turret.anchor.set(0.5, 0.5);
+        this._base = createSpriteFromImage(base, 0, 0);
+        this._base.anchor.set(0.5, 0.5);
+        this._turret = createSpriteFromImage(turret, 0, 0);
+        this._turret.anchor.set(0.5, 0.5);
 
-        this.base.rotation = -Math.PI / 2;
-        this.container.addChild(this.base);
-        this.container.addChild(this.turret);
-        this.turret.rotation = -Math.PI / 2;
+        this._base.rotation = -Math.PI / 2;
+        this.container.addChild(this._base);
+        this.container.addChild(this._turret);
+        this._turret.rotation = -Math.PI / 2;
 
         const square = new Graphics();
         square
@@ -53,39 +51,31 @@ class Tank {
         events.on(Events.TICK, this.tick);
     }
 
-    addToParent(parent: Container) {
-        parent.addChild(this.container);
-    }
-
-    removeFromParent(parent: Container) {
-        parent.removeChild(this.container);
-    }
-
     movement(direction: Directions) {
         switch (direction) {
             case Directions.GO_LEFT:
-                this.vx = -this.speed;
+                this._vx = -this._speed;
                 break;
             case Directions.GO_UP:
-                this.vy = -this.speed;
+                this._vy = -this._speed;
                 break;
             case Directions.GO_RIGHT:
-                this.vx = this.speed;
+                this._vx = this._speed;
                 break;
             case Directions.GO_DOWN:
-                this.vy = this.speed;
+                this._vy = this._speed;
                 break;
             case Directions.STOP_LEFT:
-                this.vx = 0;
+                this._vx = 0;
                 break;
             case Directions.STOP_UP:
-                this.vy = 0;
+                this._vy = 0;
                 break;
             case Directions.STOP_RIGHT:
-                this.vx = 0;
+                this._vx = 0;
                 break;
             case Directions.STOP_DOWN:
-                this.vy = 0;
+                this._vy = 0;
                 break;
             case Directions.SHOOT_UP:
             case Directions.SHOOT_RIGHT:
@@ -108,13 +98,13 @@ class Tank {
         if (offCamera.bottom) {
             events.emit(Events.GAME_OVER);
         }
-        if (!this.vx && !this.vy) {
+        if (!this._vx && !this._vy) {
             return;
         }
-        this.container.x += (delta * this.vx);
-        this.container.y += (delta * this.vy);
+        this.container.x += (delta * this._vx);
+        this.container.y += (delta * this._vy);
 
-        this.container.rotation = Math.atan2(this.vy, this.vx) + Math.PI/2;
+        this.container.rotation = Math.atan2(this._vy, this._vx) + Math.PI/2;
 
         const x = this.hitContainer.x + this.container.x;
         const y = this.hitContainer.y + this.container.y;
@@ -135,10 +125,10 @@ class Tank {
             offCamera.right ||
             offCamera.left
         ) {
-            this.container.x -= (delta * this.vx);
-            this.container.y -= (delta * this.vy);
+            this.container.x -= (delta * this._vx);
+            this.container.y -= (delta * this._vy);
         }
-        this.turret.rotation = this.turretRotation - this.container.rotation;
+        this._turret.rotation = this._turretRotation - this.container.rotation;
     }
 
     convertPixelToTile(pixel: Point) {
@@ -163,8 +153,8 @@ class Tank {
                 break;
        }
 
-       this.turretRotation = rotation;
-       this.turret.rotation = this.turretRotation - this.container.rotation;
+       this._turretRotation = rotation;
+       this._turret.rotation = this._turretRotation - this.container.rotation;
 
        events.emit(Events.SHOOT, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
        events.emit(Events.SCORE_INCREMENT_POINTS, Points.SHOT_FIRED);

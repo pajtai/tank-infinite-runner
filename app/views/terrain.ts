@@ -1,6 +1,5 @@
 import * as PATH_UP_RH from '../images/towerDefense_tile023.png';
 import * as GRASS from '../images/towerDefense_tile024.png';
-import * as ROCK from '../images/towerDefense_tile136.png';
 import * as PATH_UP_LH from '../images/towerDefense_tile025.png';
 import * as PATH_LEFT_TURN_LOWER_BIG from '../images/towerDefense_tile026.png';
 import * as PATH_RIGHT_TURN_LOWER_BIG from '../images/towerDefense_tile027.png';
@@ -16,7 +15,7 @@ import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png'
 import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
 
 import {events, Events, EventsShoot} from '../events';
-import {grid, Grid, Tile, TilesObstacles, TilesPaths} from '../collections/grid';
+import {grid, Grid, TilesPaths} from '../collections/grid';
 import {app} from '../app';
 import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
@@ -24,6 +23,7 @@ import {tank} from './Tank';
 import {cameraView} from './CameraView';
 import {Bullet} from './Bullet';
 import {Points} from '../models/Points';
+import {View} from './View';
 
 // TODO: this class is too big
 class Terrain {
@@ -31,7 +31,6 @@ class Terrain {
     private vy: number = 0.04;
     private numRows: number = 0;
     private screenRows: number = 0;
-    private readonly obstacleGrid: Container[][];
 
     constructor() {
         this.terrain = new Container();
@@ -40,15 +39,11 @@ class Terrain {
 
         tank.addToParent(this.terrain);
 
-        this.obstacleGrid = [];
-
         this.tick = this.tick.bind(this);
         this.shoot = this.shoot.bind(this);
-        this.gridUpdate = this.gridUpdate.bind(this);
 
         events.on(Events.TICK, this.tick);
         events.on(Events.SHOOT, this.shoot);
-        events.on(Events.GRID_UPDATE, this.gridUpdate);
     }
 
     start() {
@@ -61,8 +56,8 @@ class Terrain {
             this.numRows += 1;
             this.screenRows += 1;
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
-            const obstacles: TilesObstacles[] = grid.getObstaclesRowArray(rowNumber);
-            obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));
+            const obstacles: View[] = grid.getObstaclesRowArray(rowNumber);
+            obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
         });
     }
 
@@ -113,26 +108,11 @@ class Terrain {
         this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
-    gridUpdate(tile: Tile) {
-        if (this.obstacleGrid[tile.row] && this.obstacleGrid[tile.row][tile.column]) {
-            this.obstacleGrid[tile.row][tile.column].destroy();
+    addObstacleToTerrain(tile: View) {
+        if (!tile) {
+            return;
         }
-    }
-
-    addObstacleToTerrain(tile: TilesObstacles, column: number, rowNumber: number) {
-        let pattern: TilesObstacles = null;
-        switch (tile) {
-            case TilesObstacles.ROCK:
-                pattern = ROCK;
-        }
-        if (pattern !== null) {
-            const obstacle = createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE);
-            this.terrain.addChild(obstacle);
-            if (!this.obstacleGrid[rowNumber]) {
-                this.obstacleGrid[rowNumber] = [];
-            }
-            this.obstacleGrid[rowNumber][column] = obstacle;
-        }
+        tile.addToParent(this.terrain);
     }
 
     tick(delta: number) {
@@ -145,8 +125,8 @@ class Terrain {
             const rowNumber = this.screenRows - this.numRows;
             const row = grid.getPathsRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
-            const obstacles: TilesObstacles[] = grid.getObstaclesRowArray(rowNumber);
-            obstacles.forEach((tile, column) => this.addObstacleToTerrain(tile, column, rowNumber));
+            const obstacles: View[] = grid.getObstaclesRowArray(rowNumber);
+            obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
             // Make sure tank show up on top
             tank.removeFromParent(this.terrain);
             tank.addToParent(this.terrain);

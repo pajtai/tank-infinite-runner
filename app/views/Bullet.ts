@@ -1,20 +1,22 @@
 // TODO: rename to whatever tanks shoot out
-import {Container, Sprite, Point} from 'pixi.js';
+import {Sprite, Point} from 'pixi.js';
 
 import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, Tile} from '../collections/grid';
 
 import * as BULLET from '../images/towerDefense_tile272.png';
 import {createSpriteFromImage} from '../utils';
-import {cameraView} from "./CameraView";
+import {cameraView} from './CameraView';
+import {View} from './View';
 
-class Bullet {
-    private readonly container: Sprite;
+class Bullet extends View {
+    protected container: Sprite;
     private readonly speed: number = 0.5;
     private readonly vx: number;
     private readonly vy: number;
 
     constructor(initial: EventsShoot) {
+        super(0, 0);
         this.container = createSpriteFromImage(BULLET, initial.x, initial.y);
         this.container.anchor.set(0.5, 0.5);
 
@@ -45,11 +47,6 @@ class Bullet {
 
     convertPixelToTile(pixel: Point) {
         return new Tile(Math.floor(pixel.x/Grid.TILE_SIZE), Math.floor(pixel.y/Grid.TILE_SIZE));
-    }
-
-    // TODO: mix this method in wherever it appears
-    addToParent(parent: Container) {
-        parent.addChild(this.container);
     }
 }
 

@@ -1,6 +1,6 @@
 import {Sprite} from 'pixi.js';
 
-function createSpriteFromImage(image : any, x: number, y: number) {
+function createSpriteFromImage(image : any, x: number=0, y: number=0) {
     const sprite: Sprite = Sprite.from(image);
     sprite.x = x;
     sprite.y = y;

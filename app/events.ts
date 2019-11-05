@@ -6,7 +6,6 @@ const events = new EventsEmitter();
 enum Events {
     GAME_OVER = 'game-over',
     GRID_INITIALIZED = 'grid-initialized',
-    GRID_UPDATE = 'grid-update',
     MOVEMENT = 'movement',
     SCORE_INCREMENT_MILES = 'score-increment-miles',
     SCORE_INCREMENT_POINTS = 'score-increment-points',

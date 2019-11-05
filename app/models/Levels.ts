@@ -4,10 +4,13 @@ class Level {
     public readonly SOLDIER: number;
     public readonly TANK: number;
     public readonly AIRPLANE: number;
+    public readonly scrollSpeed: number;
     public readonly miles: number;
 
-    constructor(ROCK = 0, TOWER = 0, SOLDIER = 0, TANK = 0, AIRPLANE = 0, miles = 0.05) {
+    constructor(ROCK = 0, TOWER = 0, SOLDIER = 0, TANK = 0, AIRPLANE = 0, miles = 0.05, scrollSpeed = 0.5) {
         this.miles = miles;
+        // TODO: hook up scroll speed
+        this.scrollSpeed = scrollSpeed;
         this.ROCK = ROCK;
         this.TOWER = TOWER;
         this.SOLDIER = SOLDIER;
@@ -18,18 +21,18 @@ class Level {
 
 class Levels {
     static levels:Level[] = [
-        new Level(0.2),
-        new Level(0.2, 0.1),
+        new Level(0.1, 0.5),
+        new Level(0.2, 0.5),
         new Level(0.2, 0.1, 0.1),
         new Level(0.2, 0.1, 0.1, 0.1),
-        new Level(0.2, 0.1, 0.1, 0.1, 0.1)
+        new Level(1, 0.1, 0.1, 0.1, 0.1)
     ];
 
-    getLevel(level: number) {
-        return Levels.levels[level];
+    static getLevel(level: number) {
+        return Levels.levels[level - 1];
     }
 
-    getLevelFromMiles(miles: number) {
+    static getLevelFromMiles(miles: number) {
         let totalMiles = 0;
         let currentLevel = 0;
         Levels.levels.some((level, levelNumber) => {

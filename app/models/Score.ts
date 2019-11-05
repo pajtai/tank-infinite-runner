@@ -5,7 +5,6 @@ class Score {
     private _totalScore: number = 0;
     private _totalMiles: number = 0;
     private _level: number = 0;
-    private _levels: Levels = new Levels();
 
     constructor() {
 
@@ -28,7 +27,7 @@ class Score {
     milesIncrement(total: number) {
         const previousLevel = this._level;
         this._totalMiles += total;
-        this._level = this._levels.getLevelFromMiles(this._totalMiles);
+        this._level = Levels.getLevelFromMiles(this._totalMiles);
         if (previousLevel !== this._level) {
             events.emit(Events.SCORE_TOTAL_LEVEL, this._level);
         }
