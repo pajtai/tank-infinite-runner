@@ -11,21 +11,29 @@ class Tower extends View {
 
     private readonly _base: Sprite;
     private readonly _turret: Sprite;
+    private readonly damage: number;
+    private health: number;
 
     constructor(column: number, row: number) {
         const x = column * Grid.TILE_SIZE;
         const y = row * Grid.TILE_SIZE;
         super(x, y);
+
+        this.health = 100;
+        this.damage = 25;
+
         this._base = createSpriteFromImage(base);
         this._turret = createSpriteFromImage(turret);
-
-        this._base.anchor.set(0.5, 0.5);
-        this._turret.anchor.set(0.5, 0.5);
 
         this.container.addChild(this._base);
         this.container.addChild(this._turret);
         this.container.x = x;
         this.container.y = y;
+    }
+
+    hit() {
+        this.health -= this.damage;
+        return this.health;
     }
 }
 

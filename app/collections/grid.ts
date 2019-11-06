@@ -121,6 +121,14 @@ class Grid {
             obstacle.destroy();
             events.emit(Events.SCORE_INCREMENT_POINTS, Points.DESTROY_ROCK);
         }
+        if (obstacle instanceof Tower) {
+            const health = obstacle.hit();
+            if (health <= 0) {
+                this.grid2Obstacles[tile.row][tile.column] = null;
+                obstacle.destroy();
+                events.emit(Events.SCORE_INCREMENT_POINTS, Points.DESTROY_TOWER);
+            }
+        }
     }
 
     isBigCorner(tile: TilesPaths) {

@@ -22,6 +22,7 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Restrict tank movement off the screen left, right, up - do not die
 * [x] Points for survival + destroying walls
 * [x] Game over text
+* [x] Towers can be destroyed
 * [ ] Towers that shoot at tank
 * [ ] Rocks take two shots and change shape after 1st
 * [ ] Muzzle flash
