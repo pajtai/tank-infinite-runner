@@ -23,6 +23,7 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Points for survival + destroying walls
 * [x] Game over text
 * [x] Towers can be destroyed
+* [x] Tower scrolls off and you die
 * [ ] Towers that shoot at tank
 * [ ] Rocks take two shots and change shape after 1st
 * [ ] Muzzle flash
@@ -34,7 +35,6 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [ ] difficulty levels that increase with time (rock, rocks + towers)
 * [ ] Health is displayed and you die if it runs out
 * [ ] Tank can destroy towers
-* [ ] Tower scrolls off and you die
 * [ ] Increase difficulty with time
 * [ ] Sound
 * [ ] Restart from where you left off

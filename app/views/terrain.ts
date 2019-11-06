@@ -24,6 +24,7 @@ import {cameraView} from './CameraView';
 import {Bullet} from './Bullet';
 import {Points} from '../models/Points';
 import {View} from './View';
+import {Rock} from "./Rock";
 
 // TODO: this class is too big
 class Terrain {
@@ -130,6 +131,14 @@ class Terrain {
             // Make sure tank show up on top
             tank.removeFromParent(this.terrain);
             tank.addToParent(this.terrain);
+            // TODO: destroy all paths
+            const lastRow = grid.getObstaclesRowArray(rowNumber + this.screenRows);
+            lastRow.forEach(obstacle => {
+                if (obstacle !== null && !(obstacle instanceof Rock)) {
+                    console.log(obstacle, 'hit');
+                    events.emit(Events.GAME_OVER);
+                }
+            });
         }
     }
 
