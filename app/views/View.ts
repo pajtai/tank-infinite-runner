@@ -21,6 +21,14 @@ class View {
     destroy() {
         this.container.destroy();
     }
+
+    get x() {
+        return this.container.x;
+    }
+
+    get y() {
+        return this.container.y;
+    }
 }
 
 export {View};

@@ -24,7 +24,7 @@ import {cameraView} from './CameraView';
 import {Bullet} from './Bullet';
 import {Points} from '../models/Points';
 import {View} from './View';
-import {Rock} from "./Rock";
+import {Rock} from './Rock';
 
 // TODO: this class is too big
 class Terrain {

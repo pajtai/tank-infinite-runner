@@ -22,10 +22,6 @@ class Level {
 class Levels {
     static levels:Level[] = [
         new Level(0.1, 0.5),
-        new Level(0.2, 0.5),
-        new Level(0.2, 0.1, 0.1),
-        new Level(0.2, 0.1, 0.1, 0.1),
-        new Level(1, 0.1, 0.1, 0.1, 0.1)
     ];
 
     static getLevel(level: number) {
