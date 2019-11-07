@@ -1,8 +1,8 @@
-import {Container, Sprite} from 'pixi.js';
+import {Container, Point, Sprite} from 'pixi.js';
 
 import * as base from '../images/towerDefense_tile181.png';
 import * as turret from '../images/towerDefense_tile249.png';
-import {createSpriteFromImage} from '../utils';
+import {createSpriteFromImage, distanceBetweenPoints, toPoint} from '../utils';
 import {View} from './View';
 import {Grid} from '../collections/grid';
 import {tank} from './Tank';
@@ -14,15 +14,17 @@ class Tower extends View {
     private readonly _base: Sprite;
     private readonly _turret: Sprite;
     private readonly damage: number;
+    private readonly range: number;
     private health: number;
 
-    constructor(column: number, row: number) {
+    constructor(column: number, row: number, range = 300, health = 100, damage = 25) {
         const x = column * Grid.TILE_SIZE;
         const y = row * Grid.TILE_SIZE;
         super(x, y);
 
-        this.health = 100;
-        this.damage = 25;
+        this.range = range;
+        this.health = health;
+        this.damage = damage;
 
         this._base = createSpriteFromImage(base);
         this._turret = createSpriteFromImage(turret);
@@ -50,8 +52,11 @@ class Tower extends View {
     }
 
     tick() {
-        const toTank = Math.atan2(tank.y - this.y, tank.x - this.x);
-        this._turret.rotation = toTank + Math.PI/2;
+        const distanceToTank = distanceBetweenPoints(toPoint(this), toPoint(tank));
+        if (distanceToTank <= this.range) {
+            const toTank = Math.atan2(tank.y - this.y, tank.x - this.x);
+            this._turret.rotation = toTank + Math.PI/2;
+        }
     }
 }
 
