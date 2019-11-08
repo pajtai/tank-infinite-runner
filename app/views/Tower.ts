@@ -1,4 +1,4 @@
-import {Container, Point, Sprite} from 'pixi.js';
+import {Container, Sprite} from 'pixi.js';
 
 import * as base from '../images/towerDefense_tile181.png';
 import * as turret from '../images/towerDefense_tile249.png';
@@ -6,7 +6,9 @@ import {createSpriteFromImage, distanceBetweenPoints, toPoint} from '../utils';
 import {View} from './View';
 import {Grid} from '../collections/grid';
 import {tank} from './Tank';
-import {Events, events} from '../events';
+import {Events, events, EventsShoot} from '../events';
+import {score} from '../models/Score';
+import {Level} from '../models/Levels';
 
 class Tower extends View {
     public readonly container: Container;
@@ -15,16 +17,19 @@ class Tower extends View {
     private readonly _turret: Sprite;
     private readonly damage: number;
     private readonly range: number;
+    private readonly fireRate: number;
     private health: number;
 
-    constructor(column: number, row: number, range = 300, health = 100, damage = 25) {
+    constructor(column: number, row: number) {
         const x = column * Grid.TILE_SIZE;
         const y = row * Grid.TILE_SIZE;
         super(x, y);
 
-        this.range = range;
-        this.health = health;
-        this.damage = damage;
+        const level: Level = score.getLevel();
+        this.range = level.rangeTower;
+        this.health = level.healthTower;
+        this.damage = level.damageBullet;
+        this.fireRate = level.fireRateTower;
 
         this._base = createSpriteFromImage(base);
         this._turret = createSpriteFromImage(turret);
@@ -56,7 +61,14 @@ class Tower extends View {
         if (distanceToTank <= this.range) {
             const toTank = Math.atan2(tank.y - this.y, tank.x - this.x);
             this._turret.rotation = toTank + Math.PI/2;
+            if (Math.random() < this.fireRate) {
+                this.shoot(toTank);
+            }
         }
+    }
+
+    private shoot(direction: number) {
+        events.emit(Events.SHOT_FROM_TOWER, new EventsShoot(this.x, this.y, direction));
     }
 }
 

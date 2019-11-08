@@ -1,10 +1,11 @@
 import {Events, events} from '../events';
-import {Levels} from './Levels';
+import {Level, Levels} from './Levels';
 
 class Score {
     private _totalScore: number = 0;
     private _totalMiles: number = 0;
-    private _level: number = 0;
+    private _levelNumber: number = 0;
+    private _level: Level = Levels.getLevel(0);
 
     constructor() {
 
@@ -16,7 +17,7 @@ class Score {
 
         events.emit(Events.SCORE_TOTAL_POINTS, this._totalScore);
         events.emit(Events.SCORE_TOTAL_MILES, this._totalMiles);
-        events.emit(Events.SCORE_TOTAL_LEVEL, this._level);
+        events.emit(Events.SCORE_TOTAL_LEVEL, this._levelNumber);
     }
 
     scoreIncrement(total: number) {
@@ -25,14 +26,21 @@ class Score {
     }
 
     milesIncrement(total: number) {
-        const previousLevel = this._level;
+        const previousLevel = this._levelNumber;
         this._totalMiles += total;
-        this._level = Levels.getLevelFromMiles(this._totalMiles);
-        if (previousLevel !== this._level) {
-            events.emit(Events.SCORE_TOTAL_LEVEL, this._level);
+        this._levelNumber = Levels.getLevelNumberFromMiles(this._totalMiles);
+        if (previousLevel !== this._levelNumber) {
+            this._level = Levels.getLevel(this._levelNumber);
+            events.emit(Events.SCORE_TOTAL_LEVEL, this._levelNumber);
         }
         events.emit(Events.SCORE_TOTAL_MILES, this._totalMiles);
     }
+
+    getLevel(): Level {
+        return this._level;
+    }
 }
 
-export  {Score};
+const score = new Score();
+
+export  {score};

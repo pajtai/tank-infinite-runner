@@ -5,20 +5,29 @@ import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, Tile} from '../collections/grid';
 
 import * as BULLET from '../images/towerDefense_tile272.png';
-import {createSpriteFromImage} from '../utils';
+import {createSpriteFromImage, pointIsInsideRectangle, toPoint} from '../utils';
 import {cameraView} from './CameraView';
 import {View} from './View';
+import {tank} from './Tank';
+
+enum BulletSource {
+    TANK,
+    TOWER
+}
 
 class Bullet extends View {
-    protected container: Sprite;
-    private readonly speed: number = 0.5;
+    public container: Sprite;
+    private readonly speed: number;
     private readonly vx: number;
     private readonly vy: number;
+    private readonly source: BulletSource;
 
-    constructor(initial: EventsShoot) {
+    constructor(initial: EventsShoot, source: BulletSource = BulletSource.TANK, speed: number = 0.5) {
         super(0, 0);
+        this.speed = speed;
         this.container = createSpriteFromImage(BULLET, initial.x, initial.y);
         this.container.anchor.set(0.5, 0.5);
+        this.source = source;
 
         this.vx = Math.cos(initial.trajectory) * this.speed;
         this.vy = Math.sin(initial.trajectory) * this.speed;
@@ -31,10 +40,13 @@ class Bullet extends View {
         this.container.x += this.vx * delta;
         this.container.y += this.vy * delta;
 
-        const tile = this.convertPixelToTile(new Point(this.container.x, this.container.y));
-        if (!grid.isClear(tile)) {
+        const tile = this.convertPixelToTile(toPoint(this));
+        const obstacle = grid.getObstacle(tile);
+        if (!!obstacle && this.source === BulletSource.TANK) {
             grid.shoot(tile);
             this.destroy();
+        } else if (this.source === BulletSource.TOWER && pointIsInsideRectangle(toPoint(this), tank.container)) {
+            events.emit(Events.GAME_OVER);
         } else if (!cameraView.doesContain(this.container)) {
             this.destroy();
         }
@@ -50,4 +62,4 @@ class Bullet extends View {
     }
 }
 
-export {Bullet};
+export {Bullet, BulletSource};

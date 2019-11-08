@@ -12,7 +12,8 @@ enum Events {
     SCORE_TOTAL_LEVEL = 'score-total-level',
     SCORE_TOTAL_MILES = 'score-total-miles',
     SCORE_TOTAL_POINTS = 'score-total-points',
-    SHOOT = 'shoot',
+    SHOT_FROM_TANK = 'shot-from-tank',
+    SHOT_FROM_TOWER = 'shot-from-tower',
     TICK = 'tick'
 }
 

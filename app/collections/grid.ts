@@ -99,8 +99,8 @@ class Grid {
             let towerChance = 0;
             if (row < 5) {
                 const level = Levels.getLevel(this._level);
-                rockChance = level.ROCK;
-                towerChance = level.TOWER;
+                rockChance = level.probabilityRock;
+                towerChance = level.probabilityTower;
             }
             if (paths[column] === TilesPaths.GRASS) {
                 currentRowArray.push(Math.random() < rockChance ? new Rock(column, row) : null);
@@ -144,6 +144,10 @@ class Grid {
 
     isClear(tile: Tile) {
         return this.getObstaclesRowArray(tile.row)[tile.column] === null;
+    }
+
+    getObstacle(tile: Tile) {
+        return this.getObstaclesRowArray(tile.row)[tile.column];
     }
 
     private getPathRowArray(row: number) {

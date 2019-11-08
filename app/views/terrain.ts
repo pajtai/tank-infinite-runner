@@ -21,7 +21,7 @@ import {Container} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
 import {tank} from './Tank';
 import {cameraView} from './CameraView';
-import {Bullet} from './Bullet';
+import {Bullet, BulletSource} from './Bullet';
 import {Points} from '../models/Points';
 import {View} from './View';
 import {Rock} from './Rock';
@@ -41,10 +41,12 @@ class Terrain {
         tank.addToParent(this.terrain);
 
         this.tick = this.tick.bind(this);
-        this.shoot = this.shoot.bind(this);
+        this.shotFromTank = this.shotFromTank.bind(this);
+        this.shotFromTower = this.shotFromTower.bind(this);
 
         events.on(Events.TICK, this.tick);
-        events.on(Events.SHOOT, this.shoot);
+        events.on(Events.SHOT_FROM_TANK, this.shotFromTank);
+        events.on(Events.SHOT_FROM_TOWER, this.shotFromTower);
     }
 
     start() {
@@ -142,8 +144,13 @@ class Terrain {
         }
     }
 
-    shoot(initial: EventsShoot) {
+    shotFromTank(initial: EventsShoot) {
         const bullet = new Bullet(initial);
+        bullet.addToParent(this.terrain);
+    }
+
+    shotFromTower(initial: EventsShoot) {
+        const bullet = new Bullet(initial, BulletSource.TOWER, 0.2);
         bullet.addToParent(this.terrain);
     }
 }

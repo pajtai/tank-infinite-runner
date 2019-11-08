@@ -156,7 +156,7 @@ class Tank extends View {
        this._turretRotation = rotation;
        this._turret.rotation = this._turretRotation - this.container.rotation;
 
-       events.emit(Events.SHOOT, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
+       events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
        events.emit(Events.SCORE_INCREMENT_POINTS, Points.SHOT_FIRED);
     }
 }

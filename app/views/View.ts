@@ -2,7 +2,7 @@ import {Container} from 'pixi.js';
 
 class View {
 
-    protected container: Container;
+    public container: Container;
 
     constructor(x: number, y: number, container: Container= new Container()) {
         this.container = container;

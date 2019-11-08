@@ -24,7 +24,9 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Game over text
 * [x] Towers can be destroyed
 * [x] Tower scrolls off and you die
+* [x] Tower pointed at tank if tank is in range
 * [ ] Towers that shoot at tank
+* [ ] Tower rotates smoothly to tank
 * [ ] Rocks take two shots and change shape after 1st
 * [ ] Muzzle flash
 * [ ] Rock explosion
