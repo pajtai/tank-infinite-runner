@@ -5,8 +5,10 @@ import {Events, events} from '../events';
 
 class ScoreKeeper {
     private readonly text: Text;
+    private readonly textHighScore: Text;
     private _totalScore = 0;
     private _totalMiles = 0;
+    private _highScore = 0;
     private _level = 0;
 
     constructor() {
@@ -15,15 +17,26 @@ class ScoreKeeper {
         this.text.y = 0;
         app.stage.addChild(this.text);
 
+        this.textHighScore = new Text('High Score: 0000000000', {fill: 0xFFFFFF, fontFamily: 'Helvetica', fontSize: '40px'});
+        this.textHighScore.x = window.innerWidth - this.textHighScore.width;
+        this.textHighScore.y = 0;
+        app.stage.addChild(this.textHighScore);
+
         this.points = this.points.bind(this);
         this.miles = this.miles.bind(this);
         this.level = this.level.bind(this);
         this.tick = this.tick.bind(this);
+        this.highScore = this.highScore.bind(this);
 
         events.on(Events.TICK, this.tick);
+        events.on(Events.SCORE_HIGH_SCORE, this.highScore);
         events.on(Events.SCORE_TOTAL_POINTS, this.points);
         events.on(Events.SCORE_TOTAL_MILES, this.miles);
         events.on(Events.SCORE_TOTAL_LEVEL, this.level);
+    }
+
+    highScore(points: number) {
+        this._highScore = points;
     }
 
     points(points: number) {
@@ -40,6 +53,8 @@ class ScoreKeeper {
 
     tick() {
         this.text.text = `Score: ${this._totalScore} \nMiles: ${this._totalMiles.toFixed(2)}\nLevel ${this._level}`;
+
+        this.textHighScore.text = `High Score: ${this._highScore}`;
     }
 }
 

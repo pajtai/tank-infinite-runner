@@ -7,6 +7,7 @@ enum Events {
     GAME_OVER = 'game-over',
     GRID_INITIALIZED = 'grid-initialized',
     MOVEMENT = 'movement',
+    SCORE_HIGH_SCORE = 'score-high-score',
     SCORE_INCREMENT_MILES = 'score-increment-miles',
     SCORE_INCREMENT_POINTS = 'score-increment-points',
     SCORE_TOTAL_LEVEL = 'score-total-level',

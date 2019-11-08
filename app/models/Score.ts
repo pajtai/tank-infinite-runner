@@ -5,10 +5,11 @@ class Score {
     private _totalScore: number = 0;
     private _totalMiles: number = 0;
     private _levelNumber: number = 0;
-    private _level: Level = Levels.getLevel(0);
+    private _highScore: number = 0;
+    private _level: Level = Levels.getLevel(1);
 
     constructor() {
-
+        this._highScore = parseInt(localStorage.getItem('highScore')) || 0;
         this.scoreIncrement = this.scoreIncrement.bind(this);
         this.milesIncrement = this.milesIncrement.bind(this);
 
@@ -18,10 +19,16 @@ class Score {
         events.emit(Events.SCORE_TOTAL_POINTS, this._totalScore);
         events.emit(Events.SCORE_TOTAL_MILES, this._totalMiles);
         events.emit(Events.SCORE_TOTAL_LEVEL, this._levelNumber);
+        events.emit(Events.SCORE_HIGH_SCORE, this._highScore);
     }
 
     scoreIncrement(total: number) {
         this._totalScore += total;
+        if (this._totalScore > this._highScore) {
+            this._highScore = this._totalScore;
+            localStorage.setItem('highScore', '' + this._highScore);
+        }
+        events.emit(Events.SCORE_HIGH_SCORE, this._highScore);
         events.emit(Events.SCORE_TOTAL_POINTS, this._totalScore);
     }
 
