@@ -6,4 +6,6 @@ const app = new Application({
     antialias: true
 });
 
+// app.renderer.resize(3000,3000)
+
 export { app };
