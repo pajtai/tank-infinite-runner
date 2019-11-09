@@ -1,7 +1,7 @@
 import {Container, Sprite} from 'pixi.js';
 
-import * as base from '../images/towerDefense_tile181.png';
-import * as turret from '../images/towerDefense_tile249.png';
+import * as towerBase from '../images/towerDefense_tile181.png';
+import * as towerTurret from '../images/towerDefense_tile249.png';
 import {createSpriteFromImage, distanceBetweenPoints, toPoint} from '../utils';
 import {View} from './View';
 import {Grid} from '../collections/grid';
@@ -31,8 +31,8 @@ class Tower extends View {
         this.damage = level.damageBullet;
         this.fireRate = level.fireRateTower;
 
-        this._base = createSpriteFromImage(base);
-        this._turret = createSpriteFromImage(turret);
+        this._base = createSpriteFromImage(towerBase);
+        this._turret = createSpriteFromImage(towerTurret);
         this._turret.x = Grid.TILE_SIZE/2;
         this._turret.y = Grid.TILE_SIZE/2;
         this._turret.anchor.set(0.5, 0.5);

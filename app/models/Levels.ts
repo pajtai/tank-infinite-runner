@@ -15,7 +15,7 @@ interface Level {
 
 function createLevel(config: any): Level {
     let setting: Level = {
-        miles: 0.05,
+        miles: 0.1,
         scrollSpeed: 0.5,
         fireRateTower: 0.1,
         probabilityRock: 0,
@@ -36,8 +36,41 @@ function createLevel(config: any): Level {
 class Levels {
     static levels:Level[] = [
         createLevel({
+            miles: 0.05,
+            probabilityRock: 0.1,
+            probabilityTower: 0
+        }),
+        createLevel({
             probabilityRock: 0.1,
             probabilityTower: 0.5
+        }),
+        createLevel({
+            probabilityRock: 0.1,
+            probabilityTower: 0.5,
+            rangeTower: 64 * 5
+        }),
+        createLevel({
+            probabilityRock: 0.1,
+            probabilityTower: 0.5,
+            rangeTower: 64 * 6
+        }),
+        createLevel({
+            probabilityRock: 0.1,
+            probabilityTower: 0.5,
+            rangeTower: 64 * 6,
+            rangeTank: 64 * 4
+        }),
+        createLevel({
+            probabilityRock: 0.1,
+            probabilityTower: 0.5,
+            rangeTower: 64 * 6,
+            rangeTank: 64 * 3
+        }),
+        createLevel({
+            probabilityRock: 0.1,
+            probabilityTower: 0.5,
+            rangeTower: 64 * 6,
+            rangeTank: 64
         })
     ];
 
