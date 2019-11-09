@@ -12,12 +12,12 @@ class ScoreKeeper {
     private _level = 0;
 
     constructor() {
-        this.text = new Text('Score: 0\nMiles: 0\nLevel: 0', {fill: 0xFFFFFF, fontFamily: 'Helvetica', fontSize: '40px'});
+        this.text = new Text('Score: 0\nMiles: 0\nLevel: 0', {fill: 0xFFFFFF, fontFamily: 'Helvetica', fontSize: '30px'});
         this.text.x = 0;
         this.text.y = 0;
         app.stage.addChild(this.text);
 
-        this.textHighScore = new Text('High Score: 0000000000', {fill: 0xFFFFFF, fontFamily: 'Helvetica', fontSize: '40px'});
+        this.textHighScore = new Text('High Score: 0', {fill: 0xFFFFFF, fontFamily: 'Helvetica', fontSize: '30px'});
         this.textHighScore.x = window.innerWidth - this.textHighScore.width;
         this.textHighScore.y = 0;
         app.stage.addChild(this.textHighScore);
@@ -55,6 +55,7 @@ class ScoreKeeper {
         this.text.text = `Score: ${this._totalScore} \nMiles: ${this._totalMiles.toFixed(2)}\nLevel ${this._level}`;
 
         this.textHighScore.text = `High Score: ${this._highScore}`;
+        this.textHighScore.x = window.innerWidth - this.textHighScore.width;
     }
 }
 

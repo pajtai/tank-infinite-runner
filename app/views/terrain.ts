@@ -17,7 +17,7 @@ import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png
 import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, TilesPaths} from '../collections/grid';
 import {app} from '../app';
-import {Container} from 'pixi.js';
+import {Container, Text} from 'pixi.js';
 import {createSpriteFromImage} from '../utils';
 import {tank} from './Tank';
 import {cameraView} from './CameraView';
@@ -62,6 +62,12 @@ class Terrain {
             const obstacles: View[] = grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
         });
+
+        const text = new Text('Arrow keys move.\na, w, s, d shoots.', {fill: 0xFF8811, fontFamily: 'Helvetica', fontSize: '30px'});
+        text.anchor.set(0.5, 0);
+        text.x = window.innerWidth / 2;
+        text.y = 0;
+        this.terrain.addChild(text);
     }
 
     addTileToTerrain(tile: TilesPaths, column: number, rowNumber: number) {
