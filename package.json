@@ -20,6 +20,7 @@
     "start": "webpack-dev-server --mode development --host 0.0.0.0",
     "webpack": "webpack --mode development",
     "build": "webpack --mode production",
+    "deploy": "butler push build tankscroller/infinite-tank-scroller:games",
     "format": "find app -name '*.js' | xargs -I{} ./node_modules/.bin/prettier --write --single-quote {}",
     "prewebpack": "npm run clean",
     "precommit": "lint-staged",

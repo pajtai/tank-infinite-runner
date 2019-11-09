@@ -164,6 +164,7 @@ class Tank extends View {
     }
 }
 
-const tank = new Tank(64, 600);
+
+const tank = new Tank(window.innerWidth/2, window.innerHeight/2);
 
 export { tank };
