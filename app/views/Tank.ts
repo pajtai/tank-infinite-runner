@@ -1,5 +1,4 @@
 import {Container, Graphics, Point, Sprite} from 'pixi.js';
-
 import * as base from '../images/towerDefense_tile269.png';
 import * as turret from '../images/towerDefense_tile292.png';
 import {createSpriteFromImage} from '../utils';
@@ -9,6 +8,8 @@ import {grid, Grid, Tile} from '../collections/grid';
 import {Boundary, cameraView} from './CameraView';
 import {Points} from '../models/Points';
 import {View} from './View';
+import * as bang from '../sounds/270343__littlerobotsoundfactory__shoot-01.wav';
+import {Sound} from '../Sound';
 
 class Tank extends View {
     public readonly hitContainer: Container;
@@ -20,10 +21,11 @@ class Tank extends View {
     private _vx: number = 0;
     private _vy: number = 0;
     private readonly _speed: number = 0.2;
+    private sound: any;
 
     constructor(x: number, y: number) {
         super(x, y);
-
+        this.sound = new Sound(bang);
         this._base = createSpriteFromImage(base, 0, 0);
         this._base.anchor.set(0.5, 0.5);
         this._turret = createSpriteFromImage(turret, 0, 0);
@@ -136,6 +138,7 @@ class Tank extends View {
     }
 
     private shoot(direction: Directions.SHOOT_LEFT | Directions.SHOOT_UP | Directions.SHOOT_RIGHT | Directions.SHOOT_DOWN) {
+        this.sound.play();
        let rotation = 0;
        const adjust = 0;
        switch (direction) {

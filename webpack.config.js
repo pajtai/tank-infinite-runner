@@ -36,7 +36,7 @@ module.exports = {
         }
       },
       {
-        test: /\.jpe?g$|\.svg$|\.png$/,
+        test: /\.jpe?g$|\.svg$|\.png$|\.wav$/,
         use: {
           loader: 'file-loader'
         }
