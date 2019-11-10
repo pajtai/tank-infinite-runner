@@ -1,13 +1,13 @@
-import * as ROCK from '../images/towerDefense_tile136.png';
 import {View} from './View';
 import {Grid} from '../collections/grid';
-import {createSpriteFromImage} from '../utils';
+import {createSpriteFromTexture} from '../utils';
+import {app} from '../app';
 
 class Rock extends View {
     constructor(column:number, row:number) {
         const x = column * Grid.TILE_SIZE;
         const y = row * Grid.TILE_SIZE;
-        super(x,y, createSpriteFromImage(ROCK));
+        super(x,y, createSpriteFromTexture(app.loader.resources.ROCK.texture));
     }
 }
 

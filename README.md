@@ -25,7 +25,10 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Towers can be destroyed
 * [x] Tower scrolls off and you die
 * [x] Tower pointed at tank if tank is in range
-* [ ] Towers that shoot at tank
+* [x] Towers that shoot at tank
+* [ ] Continue after game over
+* [ ] Mobile, 2 thumbs one for direction one for shooting
+* [ ] Display level numbers on terrain
 * [ ] Tower rotates smoothly to tank
 * [ ] Rocks take two shots and change shape after 1st
 * [ ] Muzzle flash
@@ -42,7 +45,6 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [ ] Restart from where you left off
 * [ ] Power ups after destroying towers sometimes
 * [ ] Other types of towers, e.g. rockets
-* [ ] Mobile, 2 thumbs one for direction one for shooting
 * [ ] Airplanes
 * [ ] Enemy tanks
 * [ ] Enemy soldiers

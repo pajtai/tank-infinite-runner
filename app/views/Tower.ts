@@ -1,14 +1,13 @@
 import {Container, Sprite} from 'pixi.js';
 
-import * as towerBase from '../images/towerDefense_tile181.png';
-import * as towerTurret from '../images/towerDefense_tile249.png';
-import {createSpriteFromImage, distanceBetweenPoints, toPoint} from '../utils';
+import {createSpriteFromTexture, distanceBetweenPoints, toPoint} from '../utils';
 import {View} from './View';
 import {Grid} from '../collections/grid';
-import {tank} from './Tank';
+import {Tank} from './Tank';
 import {Events, events, EventsShoot} from '../events';
 import {score} from '../models/Score';
 import {Level} from '../models/Levels';
+import {app} from '../app';
 
 class Tower extends View {
     public readonly container: Container;
@@ -18,12 +17,14 @@ class Tower extends View {
     private readonly damage: number;
     private readonly range: number;
     private readonly fireRate: number;
+    private readonly _tank: Tank;
     private health: number;
 
     constructor(column: number, row: number) {
         const x = column * Grid.TILE_SIZE;
         const y = row * Grid.TILE_SIZE;
         super(x, y);
+        this._tank = Tank.getInstance();
 
         const level: Level = score.getLevel();
         this.range = level.rangeTower;
@@ -31,8 +32,8 @@ class Tower extends View {
         this.damage = level.damageBullet;
         this.fireRate = level.fireRateTower;
 
-        this._base = createSpriteFromImage(towerBase);
-        this._turret = createSpriteFromImage(towerTurret);
+        this._base = createSpriteFromTexture(app.loader.resources.towerBase.texture);
+        this._turret = createSpriteFromTexture(app.loader.resources.towerTurret.texture);
         this._turret.x = Grid.TILE_SIZE/2;
         this._turret.y = Grid.TILE_SIZE/2;
         this._turret.anchor.set(0.5, 0.5);
@@ -57,9 +58,9 @@ class Tower extends View {
     }
 
     tick() {
-        const distanceToTank = distanceBetweenPoints(toPoint(this), toPoint(tank));
+        const distanceToTank = distanceBetweenPoints(toPoint(this), toPoint(this._tank));
         if (distanceToTank <= this.range) {
-            const toTank = Math.atan2(tank.y - this.y, tank.x - this.x);
+            const toTank = Math.atan2(this._tank.y - this.y, this._tank.x - this.x);
             this._turret.rotation = toTank + Math.PI/2;
             if (Math.random() < this.fireRate) {
                 this.shoot(toTank);

@@ -12,6 +12,14 @@ enum State {
 class Engine {
     private time: Time;
     private state: State;
+    private static _engine: Engine = null;
+
+    static getInstance() {
+        if (!Engine._engine) {
+            Engine._engine = new Engine();
+        }
+        return Engine._engine;
+    }
 
     constructor() {
         this.state = State.STOPPED;
@@ -41,6 +49,4 @@ class Engine {
     }
 }
 
-const engine = new Engine();
-
-export { engine };
+export { Engine };

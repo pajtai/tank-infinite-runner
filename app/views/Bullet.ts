@@ -4,12 +4,12 @@ import {Sprite, Point} from 'pixi.js';
 import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, Tile} from '../collections/grid';
 
-import * as BULLET from '../images/towerDefense_tile272.png';
-import {createSpriteFromImage, distanceBetweenPoints, pointIsInsideRectangle, toPoint} from '../utils';
+import {createSpriteFromTexture, distanceBetweenPoints, pointIsInsideRectangle, toPoint} from '../utils';
 import {cameraView} from './CameraView';
 import {View} from './View';
-import {tank} from './Tank';
+import {Tank} from './Tank';
 import {score} from '../models/Score';
+import {app} from '../app';
 
 enum BulletSource {
     TANK,
@@ -25,14 +25,16 @@ class Bullet extends View {
     private readonly vy: number;
     private readonly source: BulletSource;
     private readonly range: number;
+    private readonly _tank: Tank;
 
     constructor(initial: EventsShoot, source: BulletSource = BulletSource.TANK, speed: number = 0.5) {
         super(0, 0);
+        this._tank = Tank.getInstance();
         this.initialX = initial.x;
         this.initialY = initial.y;
         this.range = score.getLevel().rangeTank;
         this.speed = speed;
-        this.container = createSpriteFromImage(BULLET, initial.x, initial.y);
+        this.container = createSpriteFromTexture(app.loader.resources.BULLET.texture, initial.x, initial.y);
         this.container.anchor.set(0.5, 0.5);
         this.source = source;
 
@@ -43,6 +45,7 @@ class Bullet extends View {
         events.on(Events.TICK, this.tick);
     }
 
+    // TODO: create different types of bullets / mixins vs if statements based on source
     tick(delta: number) {
         this.container.x += this.vx * delta;
         this.container.y += this.vy * delta;
@@ -54,7 +57,7 @@ class Bullet extends View {
         } else if (!!obstacle && this.source === BulletSource.TANK) {
             grid.shoot(tile);
             this.destroy();
-        } else if (this.source === BulletSource.TOWER && pointIsInsideRectangle(toPoint(this), tank.container)) {
+        } else if (this.source === BulletSource.TOWER && pointIsInsideRectangle(toPoint(this), this._tank.container)) {
             events.emit(Events.GAME_OVER);
         } else if (!cameraView.doesContain(this.container)) {
             this.destroy();

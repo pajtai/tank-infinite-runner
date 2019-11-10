@@ -1,25 +1,9 @@
-import * as PATH_UP_RH from '../images/towerDefense_tile023.png';
-import * as GRASS from '../images/towerDefense_tile024.png';
-import * as PATH_UP_LH from '../images/towerDefense_tile025.png';
-import * as PATH_LEFT_TURN_LOWER_BIG from '../images/towerDefense_tile026.png';
-import * as PATH_RIGHT_TURN_LOWER_BIG from '../images/towerDefense_tile027.png';
-import * as PATH_LEFT_TURN_LOWER_SMALL from '../images/towerDefense_tile002.png';
-import * as PATH_RIGHT_TURN_LOWER_SMALL from '../images/towerDefense_tile299.png';
-
-import * as PATH_SIDE_UPPER from '../images/towerDefense_tile047.png';
-import * as PATH_SIDE_LOWER from '../images/towerDefense_tile001.png';
-
-import * as PATH_LEFT_TURN_UPPER_BIG from '../images/towerDefense_tile004.png';
-import * as PATH_RIGHT_TURN_UPPER_BIG from '../images/towerDefense_tile003.png';
-import * as PATH_LEFT_TURN_UPPER_SMALL from '../images/towerDefense_tile046.png';
-import * as PATH_RIGHT_TURN_UPPER_SMALL from '../images/towerDefense_tile048.png';
-
 import {events, Events, EventsShoot} from '../events';
 import {grid, Grid, TilesPaths} from '../collections/grid';
 import {app} from '../app';
-import {Container, Text} from 'pixi.js';
-import {createSpriteFromImage} from '../utils';
-import {tank} from './Tank';
+import {Container, Text, Texture} from 'pixi.js';
+import {createSpriteFromTexture} from '../utils';
+import {Tank} from './Tank';
 import {cameraView} from './CameraView';
 import {Bullet, BulletSource} from './Bullet';
 import {Points} from '../models/Points';
@@ -32,13 +16,22 @@ class Terrain {
     private vy: number = 0.04;
     private numRows: number = 0;
     private screenRows: number = 0;
+    private _tank: Tank;
+    private static _terrain: Terrain = null;
+
+    static getInstance() {
+        if (!this._terrain) {
+            this._terrain = new Terrain();
+        }
+        return this._terrain;
+    }
 
     constructor() {
         this.terrain = new Container();
         this.terrain.x = this.terrain.y = 0;
         app.stage.addChild(this.terrain);
-
-        tank.addToParent(this.terrain);
+        this._tank = Tank.getInstance();
+        this._tank.addToParent(this.terrain);
 
         this.tick = this.tick.bind(this);
         this.shotFromTank = this.shotFromTank.bind(this);
@@ -71,50 +64,51 @@ class Terrain {
     }
 
     addTileToTerrain(tile: TilesPaths, column: number, rowNumber: number) {
-        let pattern: TilesPaths = null;
+        let pattern: Texture;
+        // TODO: no need for switch, just app.loader.resources[variable].texture
         switch (tile) {
             case TilesPaths.PATH_UP_LH:
-                pattern = PATH_UP_LH;
+                pattern = app.loader.resources.PATH_UP_LH.texture;
                 break;
             case TilesPaths.PATH_UP_RH:
-                pattern = PATH_UP_RH;
+                pattern = app.loader.resources.PATH_UP_RH.texture;
                 break;
             case TilesPaths.PATH_LEFT_TURN_LOWER_BIG:
-                pattern = PATH_LEFT_TURN_LOWER_BIG;
+                pattern = app.loader.resources.PATH_LEFT_TURN_LOWER_BIG.texture;
                 break;
             case TilesPaths.PATH_LEFT_TURN_LOWER_SMALL:
-                pattern = PATH_LEFT_TURN_LOWER_SMALL;
+                pattern = app.loader.resources.PATH_LEFT_TURN_LOWER_SMALL.texture;
                 break;
             case TilesPaths.PATH_RIGHT_TURN_LOWER_BIG:
-                pattern = PATH_RIGHT_TURN_LOWER_BIG;
+                pattern = app.loader.resources.PATH_RIGHT_TURN_LOWER_BIG.texture;
                 break;
             case TilesPaths.PATH_RIGHT_TURN_LOWER_SMALL:
-                pattern = PATH_RIGHT_TURN_LOWER_SMALL;
+                pattern = app.loader.resources.PATH_RIGHT_TURN_LOWER_SMALL.texture;
                 break;
             case TilesPaths.PATH_LEFT_TURN_UPPER_BIG:
-                pattern = PATH_LEFT_TURN_UPPER_BIG;
+                pattern = app.loader.resources.PATH_LEFT_TURN_UPPER_BIG.texture;
                 break;
             case TilesPaths.PATH_LEFT_TURN_UPPER_SMALL:
-                pattern = PATH_LEFT_TURN_UPPER_SMALL;
+                pattern = app.loader.resources.PATH_LEFT_TURN_UPPER_SMALL.texture;
                 break;
             case TilesPaths.PATH_RIGHT_TURN_UPPER_BIG:
-                pattern = PATH_RIGHT_TURN_UPPER_BIG;
+                pattern = app.loader.resources.PATH_RIGHT_TURN_UPPER_BIG.texture;
                 break;
             case TilesPaths.PATH_RIGHT_TURN_UPPER_SMALL:
-                pattern = PATH_RIGHT_TURN_UPPER_SMALL;
+                pattern = app.loader.resources.PATH_RIGHT_TURN_UPPER_SMALL.texture;
                 break;
             case TilesPaths.PATH_SIDE_LOWER:
-                pattern = PATH_SIDE_LOWER;
+                pattern = app.loader.resources.PATH_SIDE_LOWER.texture;
                 break;
             case TilesPaths.PATH_SIDE_UPPER:
-                pattern = PATH_SIDE_UPPER;
+                pattern = app.loader.resources.PATH_SIDE_UPPER.texture;
                 break;
             default:
-                pattern = GRASS;
+                pattern = app.loader.resources.GRASS.texture;
                 break;
         }
         // TODO: add column / row conversion to pixels as a utility
-        this.terrain.addChild(createSpriteFromImage(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
+        this.terrain.addChild(createSpriteFromTexture(pattern, column * Grid.TILE_SIZE, rowNumber * Grid.TILE_SIZE));
     }
 
     addObstacleToTerrain(tile: View) {
@@ -136,9 +130,9 @@ class Terrain {
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
             const obstacles: View[] = grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
-            // Make sure tank show up on top
-            tank.removeFromParent(this.terrain);
-            tank.addToParent(this.terrain);
+            // Make sure this._tank show up on top
+            this._tank.removeFromParent(this.terrain);
+            this._tank.addToParent(this.terrain);
             // TODO: destroy all paths
             const lastRow = grid.getObstaclesRowArray(rowNumber + this.screenRows);
             lastRow.forEach(obstacle => {
@@ -161,6 +155,4 @@ class Terrain {
     }
 }
 
-const terrain = new Terrain();
-
-export { terrain };
+export { Terrain };

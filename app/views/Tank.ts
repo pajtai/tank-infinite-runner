@@ -1,7 +1,6 @@
 import {Container, Graphics, Point, Sprite} from 'pixi.js';
-import * as base from '../images/towerDefense_tile269.png';
-import * as turret from '../images/towerDefense_tile292.png';
-import {createSpriteFromImage} from '../utils';
+
+import {createSpriteFromTexture} from '../utils';
 import {Events, events, EventsShoot} from '../events';
 import {Directions} from '../user-interaction';
 import {grid, Grid, Tile} from '../collections/grid';
@@ -10,9 +9,11 @@ import {Points} from '../models/Points';
 import {View} from './View';
 import * as bang from '../sounds/270343__littlerobotsoundfactory__shoot-01.wav';
 import {Sound} from '../Sound';
+import {app} from '../app';
 
 class Tank extends View {
     public readonly hitContainer: Container;
+    static _tank: Tank = null;
 
     private readonly _base: Sprite;
     private readonly _turret: Sprite;
@@ -23,12 +24,19 @@ class Tank extends View {
     private readonly _speed: number = 0.2;
     private sound: any;
 
+    static getInstance() {
+        if (!Tank._tank) {
+
+            Tank._tank = new Tank(window.innerWidth/2, window.innerHeight/2);
+        }
+        return Tank._tank;
+    }
     constructor(x: number, y: number) {
         super(x, y);
         this.sound = new Sound(bang);
-        this._base = createSpriteFromImage(base, 0, 0);
+        this._base = createSpriteFromTexture(app.loader.resources.tankBase.texture, 0, 0);
         this._base.anchor.set(0.5, 0.5);
-        this._turret = createSpriteFromImage(turret, 0, 0);
+        this._turret = createSpriteFromTexture(app.loader.resources.tankTurret.texture, 0, 0);
         this._turret.anchor.set(0.5, 0.5);
 
         this._base.rotation = -Math.PI / 2;
@@ -165,6 +173,4 @@ class Tank extends View {
 }
 
 
-const tank = new Tank(window.innerWidth/2, window.innerHeight/2);
-
-export { tank };
+export { Tank };

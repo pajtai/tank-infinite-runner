@@ -1,8 +1,8 @@
-import {Container, Point, Sprite} from 'pixi.js';
+import {Container, Point, Sprite, Texture} from 'pixi.js';
 import {View} from './views/View';
 
-function createSpriteFromImage(image : any, x: number=0, y: number=0) {
-    const sprite: Sprite = Sprite.from(image);
+function createSpriteFromTexture(image : Texture, x: number=0, y: number=0) {
+    const sprite: Sprite = new Sprite(image);
     sprite.x = x;
     sprite.y = y;
     return sprite;
@@ -35,4 +35,4 @@ function toPoint(view: View): Point {
     return new Point(view.x, view.y);
 }
 
-export { createSpriteFromImage, distanceBetweenPoints, isBetweenInclusive, pointIsInsideRectangle, randomIntFromInterval, toPoint };
+export { createSpriteFromTexture, distanceBetweenPoints, isBetweenInclusive, pointIsInsideRectangle, randomIntFromInterval, toPoint };
