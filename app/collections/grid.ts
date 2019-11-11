@@ -50,6 +50,16 @@ class Grid {
     private previousLeftPathEdge: number;
     private lastRowTurned: number;
     private _level: number = 1;
+    private static _grid: Grid;
+
+    static getInstance() {
+        if (!Grid._grid) {
+            const columns = Math.ceil(window.innerWidth / Grid.TILE_SIZE);
+            const rows = Math.ceil(window.innerHeight / Grid.TILE_SIZE);
+            Grid._grid = new Grid(columns, rows);
+        }
+        return Grid._grid;
+    }
 
     constructor(columns: number, rows: number) {
         this.columns = columns;
@@ -215,8 +225,4 @@ class Grid {
 
 }
 
-const columns = Math.ceil(window.innerWidth / Grid.TILE_SIZE);
-const rows = Math.ceil(window.innerHeight / Grid.TILE_SIZE);
-const grid = new Grid(columns, rows);
-
-export { grid, Grid, Tile, TilesPaths, TilesObstacles };
+export { Grid, Tile, TilesPaths, TilesObstacles };

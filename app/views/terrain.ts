@@ -1,5 +1,5 @@
 import {events, Events, EventsShoot} from '../events';
-import {grid, Grid, TilesPaths} from '../collections/grid';
+import {Grid, TilesPaths} from '../collections/grid';
 import {app} from '../app';
 import {Container, Text, Texture} from 'pixi.js';
 import {createSpriteFromTexture} from '../utils';
@@ -18,6 +18,7 @@ class Terrain {
     private screenRows: number = 0;
     private _tank: Tank;
     private static _terrain: Terrain = null;
+    private _grid: Grid;
 
     static getInstance() {
         if (!this._terrain) {
@@ -28,6 +29,7 @@ class Terrain {
 
     constructor() {
         this.terrain = new Container();
+        this._grid = Grid.getInstance();
         this.terrain.x = this.terrain.y = 0;
         app.stage.addChild(this.terrain);
         this._tank = Tank.getInstance();
@@ -48,11 +50,11 @@ class Terrain {
     }
 
     gridInitialized() {
-        grid.getTileMatrix().forEach((row, rowNumber) => {
+        this._grid.getTileMatrix().forEach((row, rowNumber) => {
             this.numRows += 1;
             this.screenRows += 1;
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
-            const obstacles: View[] = grid.getObstaclesRowArray(rowNumber);
+            const obstacles: View[] = this._grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
         });
 
@@ -126,15 +128,15 @@ class Terrain {
             events.emit(Events.SCORE_INCREMENT_POINTS, Points.NEW_ROW_ADDED);
             events.emit(Events.SCORE_INCREMENT_MILES, Points.MILES_PER_ROW);
             const rowNumber = this.screenRows - this.numRows;
-            const row = grid.getPathsRow(rowNumber);
+            const row = this._grid.getPathsRow(rowNumber);
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
-            const obstacles: View[] = grid.getObstaclesRowArray(rowNumber);
+            const obstacles: View[] = this._grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
             // Make sure this._tank show up on top
             this._tank.removeFromParent(this.terrain);
             this._tank.addToParent(this.terrain);
             // TODO: destroy all paths
-            const lastRow = grid.getObstaclesRowArray(rowNumber + this.screenRows);
+            const lastRow = this._grid.getObstaclesRowArray(rowNumber + this.screenRows);
             lastRow.forEach(obstacle => {
                 if (obstacle !== null && !(obstacle instanceof Rock)) {
                     console.log(obstacle, 'hit');

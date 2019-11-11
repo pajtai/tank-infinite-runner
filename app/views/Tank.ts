@@ -3,7 +3,7 @@ import {Container, Graphics, Point, Sprite} from 'pixi.js';
 import {createSpriteFromTexture} from '../utils';
 import {Events, events, EventsShoot} from '../events';
 import {Directions} from '../user-interaction';
-import {grid, Grid, Tile} from '../collections/grid';
+import {Grid, Tile} from '../collections/grid';
 import {Boundary, cameraView} from './CameraView';
 import {Points} from '../models/Points';
 import {View} from './View';
@@ -23,6 +23,7 @@ class Tank extends View {
     private _vy: number = 0;
     private readonly _speed: number = 0.2;
     private sound: any;
+    private _grid: Grid;
 
     static getInstance() {
         if (!Tank._tank) {
@@ -33,6 +34,7 @@ class Tank extends View {
     }
     constructor(x: number, y: number) {
         super(x, y);
+        this._grid = Grid.getInstance();
         this.sound = new Sound(bang);
         this._base = createSpriteFromTexture(app.loader.resources.tankBase.texture, 0, 0);
         this._base.anchor.set(0.5, 0.5);
@@ -127,10 +129,10 @@ class Tank extends View {
         const bottomLeft: Tile = this.convertPixelToTile(new Point(x - hw, y + hh));
         const bottomRight: Tile = this.convertPixelToTile(new Point(x + hw, y + hh));
         if (
-            !grid.isClear(topLeft) ||
-            !grid.isClear(topRight) ||
-            !grid.isClear(bottomLeft) ||
-            !grid.isClear(bottomRight) ||
+            !this._grid.isClear(topLeft) ||
+            !this._grid.isClear(topRight) ||
+            !this._grid.isClear(bottomLeft) ||
+            !this._grid.isClear(bottomRight) ||
             offCamera.top ||
             offCamera.right ||
             offCamera.left

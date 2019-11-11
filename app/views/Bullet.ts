@@ -2,7 +2,7 @@
 import {Sprite, Point} from 'pixi.js';
 
 import {events, Events, EventsShoot} from '../events';
-import {grid, Grid, Tile} from '../collections/grid';
+import {Grid, Tile} from '../collections/grid';
 
 import {createSpriteFromTexture, distanceBetweenPoints, pointIsInsideRectangle, toPoint} from '../utils';
 import {cameraView} from './CameraView';
@@ -26,9 +26,11 @@ class Bullet extends View {
     private readonly source: BulletSource;
     private readonly range: number;
     private readonly _tank: Tank;
+    private _grid: Grid;
 
     constructor(initial: EventsShoot, source: BulletSource = BulletSource.TANK, speed: number = 0.5) {
         super(0, 0);
+        this._grid = Grid.getInstance();
         this._tank = Tank.getInstance();
         this.initialX = initial.x;
         this.initialY = initial.y;
@@ -51,11 +53,11 @@ class Bullet extends View {
         this.container.y += this.vy * delta;
 
         const tile = this.convertPixelToTile(toPoint(this));
-        const obstacle = grid.getObstacle(tile);
+        const obstacle = this._grid.getObstacle(tile);
         if (this.source === BulletSource.TANK && this.range < distanceBetweenPoints(new Point(this.initialX, this.initialY), new Point(this.container.x, this.container.y))) {
             this.destroy();
         } else if (!!obstacle && this.source === BulletSource.TANK) {
-            grid.shoot(tile);
+            this._grid.shoot(tile);
             this.destroy();
         } else if (this.source === BulletSource.TOWER && pointIsInsideRectangle(toPoint(this), this._tank.container)) {
             events.emit(Events.GAME_OVER);

@@ -1,7 +1,7 @@
 import './index.html';
 import { app } from './app';
 import { Engine } from './engine';
-import { grid } from './collections/grid';
+import { Grid } from './collections/grid';
 import { Terrain } from './views/terrain';
 import {userInteraction} from './user-interaction';
 
@@ -29,6 +29,13 @@ import * as tankTurret from './images/towerDefense_tile292.png';
 import * as ROCK from './images/towerDefense_tile136.png';
 import * as BULLET from './images/towerDefense_tile272.png';
 
+const progressDiv = document.getElementById('loading-progress');
+
+app.loader.on('progress', () => {
+    const progress = app.loader.progress;
+    progressDiv.innerText = `${Math.floor(progress)}%`;
+});
+
 app.loader
     .add('ROCK',ROCK)
     .add('BULLET',BULLET)
@@ -50,10 +57,13 @@ app.loader
     .add('tankBase',tankBase)
     .add('tankTurret',tankTurret)
     .load(() => {
-        console.log('done loading');
         userInteraction.start();
         Terrain.getInstance().start();
-        grid.generateInitialLandscape();
+        Grid.getInstance().generateInitialLandscape();
         Engine.getInstance().start();
+
+        const splash = document.getElementById('splash');
+        splash.style.display = 'none';
+
     });
 
