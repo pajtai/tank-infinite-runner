@@ -38,7 +38,19 @@ class UserInteraction {
     }
 
     joystickMove(evt: any, data: any) {
-        if (data.force > 0.5 && data.direction) {
+        if (data.force > 0.5 && data.angle && data.angle.radian) {
+            const radian = data.angle.radian;
+            events.emit(Events.TANK_MOVE, {
+                x: Math.cos(radian),
+                y: -Math.sin(radian),
+                force: data.force
+            });
+        } else {
+            events.emit(Events.TANK_MOVE, {
+                x: 0,
+                y: 0,
+                force: 0
+            });
         }
     }
 
