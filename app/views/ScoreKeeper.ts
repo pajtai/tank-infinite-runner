@@ -1,7 +1,7 @@
 import {Text} from 'pixi.js';
 
 import {app} from '../app';
-import {Events, events} from '../events';
+import {Events, events} from '../Events';
 
 class ScoreKeeper {
     private readonly text: Text;

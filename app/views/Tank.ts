@@ -1,7 +1,7 @@
 import {Container, Graphics, Point, Sprite} from 'pixi.js';
 
 import {createSpriteFromTexture} from '../utils';
-import {Events, events, EventsShoot} from '../events';
+import {Events, events, EventsShoot} from '../Events';
 import {Directions} from '../user-interaction';
 import {Grid, Tile} from '../collections/grid';
 import {Boundary, cameraView} from './CameraView';
@@ -149,9 +149,9 @@ class Tank extends View {
 
     private shoot(direction: Directions.SHOOT_LEFT | Directions.SHOOT_UP | Directions.SHOOT_RIGHT | Directions.SHOOT_DOWN) {
         this.sound.play();
-       let rotation = 0;
-       const adjust = 0;
-       switch (direction) {
+        let rotation = 0;
+        const adjust = 0;
+        switch (direction) {
            case Directions.SHOOT_UP:
                 rotation = -Math.PI / 2 + adjust;
                 break;
@@ -164,13 +164,13 @@ class Tank extends View {
            case Directions.SHOOT_LEFT:
                 rotation = Math.PI + adjust;
                 break;
-       }
+        }
 
-       this._turretRotation = rotation;
-       this._turret.rotation = this._turretRotation - this.container.rotation;
+        this._turretRotation = rotation;
+        this._turret.rotation = this._turretRotation - this.container.rotation;
 
-       events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
-       events.emit(Events.SCORE_INCREMENT_POINTS, Points.SHOT_FIRED);
+        events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
+        events.emit(Events.SCORE_INCREMENT_POINTS, Points.SHOT_FIRED);
     }
 }
 

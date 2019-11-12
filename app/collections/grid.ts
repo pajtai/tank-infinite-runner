@@ -1,4 +1,4 @@
-import {Events, events} from '../events';
+import {Events, events} from '../Events';
 
 import { randomIntFromInterval } from '../utils';
 import {Points} from '../models/Points';
@@ -74,6 +74,20 @@ class Grid {
 
     getRandomLeftPathEdge() {
         return randomIntFromInterval(0, this.columns - 3);
+    }
+
+    clearObstructionsBelow(row: number) {
+        let rowArray = this.grid2Obstacles[row];
+        while (rowArray) {
+            rowArray.forEach((obstacle, index) => {
+                if (obstacle) {
+                    obstacle.destroy();
+                    rowArray[index] = null;
+                }
+            });
+            ++row;
+            rowArray = this.grid2Obstacles[row];
+        }
     }
 
     generateInitialLandscape() {

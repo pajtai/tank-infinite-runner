@@ -29,17 +29,21 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Increase difficulty with time
 * [x] Sound
 * [x] Tank can destroy towers
-* [ ] Loading screen
+* [x] Loading screen
+* [x] Display level numbers on terrain
+* [x] High score mechanism
 * [ ] Continue after game over
 * [ ] Mobile, 2 thumbs one for direction one for shooting
-* [ ] Display level numbers on terrain
+* [ ] Better hit detection
 * [ ] Tower rotates smoothly to tank
+* [ ] Tower bullets should also hit rocks
 * [ ] Diagonal shooting
 * [ ] Tower bullets blocked by rock
+* [ ] Social sharing scores
+* [ ] Clouds
 * [ ] Rocks take two shots and change shape after 1st
 * [ ] Muzzle flash
 * [ ] Rock explosion
-* [ ] High score mechanism
 * [ ] Tanks moves in direction it's pointing and there is a limit to how quickly it spins
 * [ ] Tank move faster on path, slower on grass
 * [ ] difficulty levels that increase with time (rock, rocks + towers)

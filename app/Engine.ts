@@ -1,13 +1,9 @@
 import { app } from './app';
-import { events, Events } from './events';
+import { events, Events } from './Events';
 import { Time } from './models/time';
 import {ScoreKeeper} from './views/ScoreKeeper';
 import {GameOver} from './views/GameOver';
-
-enum State {
-    PLAYING,
-    STOPPED
-}
+import {State, States} from './State';
 
 class Engine {
     private time: Time;
@@ -22,30 +18,31 @@ class Engine {
     }
 
     constructor() {
-        this.state = State.STOPPED;
+        this.state = State.getInstance();
         this.time = new Time();
         this.gameOver = this.gameOver.bind(this);
+
         events.on(Events.GAME_OVER, this.gameOver);
     }
 
     start() {
-        this.state = State.PLAYING;
+        this.state.state = States.PLAYING;
         new ScoreKeeper();
         new GameOver();
         document.body.appendChild(app.view);
 
         app.ticker.add(() => {
             // TODO: how do you stop the ticker
-            if (this.state !== State.PLAYING) {
+            this.time.markTime();
+            if (this.state.state !== States.PLAYING) {
                 return;
             }
-            this.time.markTime();
             events.emit(Events.TICK, this.time.deltaSinceLastMark());
         });
     }
 
     gameOver() {
-        this.state = State.STOPPED;
+        this.state.state = States.STOPPED;
     }
 }
 

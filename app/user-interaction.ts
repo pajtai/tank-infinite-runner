@@ -1,4 +1,4 @@
-import {events, Events} from './events';
+import {events, Events} from './Events';
 
 enum Directions {
     GO_LEFT,

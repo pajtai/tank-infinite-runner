@@ -4,8 +4,8 @@ import {createSpriteFromTexture, distanceBetweenPoints, toPoint} from '../utils'
 import {View} from './View';
 import {Grid} from '../collections/grid';
 import {Tank} from './Tank';
-import {Events, events, EventsShoot} from '../events';
-import {score} from '../models/Score';
+import {Events, events, EventsShoot} from '../Events';
+import {Score} from '../models/Score';
 import {Level} from '../models/Levels';
 import {app} from '../app';
 
@@ -26,7 +26,7 @@ class Tower extends View {
         super(x, y);
         this._tank = Tank.getInstance();
 
-        const level: Level = score.getLevel();
+        const level: Level = Score.getInstance().getLevel();
         this.range = level.rangeTower;
         this.health = level.healthTower;
         this.damage = level.damageBullet;

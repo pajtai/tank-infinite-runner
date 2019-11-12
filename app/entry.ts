@@ -1,9 +1,5 @@
 import './index.html';
 import { app } from './app';
-import { Engine } from './engine';
-import { Grid } from './collections/grid';
-import { Terrain } from './views/terrain';
-import {userInteraction} from './user-interaction';
 
 import * as GRASS from './images/towerDefense_tile024.png';
 import * as PATH_UP_RH from './images/towerDefense_tile023.png';
@@ -28,6 +24,7 @@ import * as tankTurret from './images/towerDefense_tile292.png';
 
 import * as ROCK from './images/towerDefense_tile136.png';
 import * as BULLET from './images/towerDefense_tile272.png';
+import {State} from './State';
 
 const progressDiv = document.getElementById('loading-progress');
 
@@ -56,14 +53,5 @@ app.loader
     .add('towerTurret',towerTurret)
     .add('tankBase',tankBase)
     .add('tankTurret',tankTurret)
-    .load(() => {
-        userInteraction.start();
-        Terrain.getInstance().start();
-        Grid.getInstance().generateInitialLandscape();
-        Engine.getInstance().start();
-
-        const splash = document.getElementById('splash');
-        splash.style.display = 'none';
-
-    });
+    .load(() => State.getInstance().startGame());
 

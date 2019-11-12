@@ -4,7 +4,9 @@ import * as EventsEmitter from 'eev';
 const events = new EventsEmitter();
 
 enum Events {
+    GAME_CONTINUE = 'game-continue',
     GAME_OVER = 'game-over',
+    GAME_RESTART = 'game-restart',
     GRID_INITIALIZED = 'grid-initialized',
     MOVEMENT = 'movement',
     SCORE_HIGH_SCORE = 'score-high-score',

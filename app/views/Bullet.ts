@@ -1,20 +1,22 @@
 // TODO: rename to whatever tanks shoot out
 import {Sprite, Point} from 'pixi.js';
 
-import {events, Events, EventsShoot} from '../events';
+import {events, Events, EventsShoot} from '../Events';
 import {Grid, Tile} from '../collections/grid';
 
 import {createSpriteFromTexture, distanceBetweenPoints, pointIsInsideRectangle, toPoint} from '../utils';
 import {cameraView} from './CameraView';
 import {View} from './View';
 import {Tank} from './Tank';
-import {score} from '../models/Score';
+import {Score} from '../models/Score';
 import {app} from '../app';
 
 enum BulletSource {
     TANK,
     TOWER
 }
+
+let bullets: Bullet[] = [];
 
 class Bullet extends View {
     public container: Sprite;
@@ -28,13 +30,18 @@ class Bullet extends View {
     private readonly _tank: Tank;
     private _grid: Grid;
 
+    static clear() {
+        bullets.forEach(bullet => bullet.destroy(false));
+        bullets = [];
+    }
+
     constructor(initial: EventsShoot, source: BulletSource = BulletSource.TANK, speed: number = 0.5) {
         super(0, 0);
         this._grid = Grid.getInstance();
         this._tank = Tank.getInstance();
         this.initialX = initial.x;
         this.initialY = initial.y;
-        this.range = score.getLevel().rangeTank;
+        this.range = Score.getInstance().getLevel().rangeTank;
         this.speed = speed;
         this.container = createSpriteFromTexture(app.loader.resources.BULLET.texture, initial.x, initial.y);
         this.container.anchor.set(0.5, 0.5);
@@ -45,6 +52,7 @@ class Bullet extends View {
 
         this.tick = this.tick.bind(this);
         events.on(Events.TICK, this.tick);
+        bullets.push(this);
     }
 
     // TODO: create different types of bullets / mixins vs if statements based on source
@@ -66,9 +74,12 @@ class Bullet extends View {
         }
     }
 
-    destroy() {
+    destroy(splice = true) {
         events.off(Events.TICK, this.tick);
         this.container.destroy();
+        if (splice) {
+            bullets.splice(bullets.indexOf(this), 1);
+        }
     }
 
     convertPixelToTile(pixel: Point) {

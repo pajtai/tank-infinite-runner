@@ -1,4 +1,4 @@
-import {events, Events, EventsShoot} from '../events';
+import {events, Events, EventsShoot} from '../Events';
 import {Grid, TilesPaths} from '../collections/grid';
 import {app} from '../app';
 import {Container, Text, Texture} from 'pixi.js';
@@ -19,6 +19,8 @@ class Terrain {
     private _tank: Tank;
     private static _terrain: Terrain = null;
     private _grid: Grid;
+    private _levelText: Text;
+    private _instructionText: Text;
 
     static getInstance() {
         if (!this._terrain) {
@@ -38,15 +40,50 @@ class Terrain {
         this.tick = this.tick.bind(this);
         this.shotFromTank = this.shotFromTank.bind(this);
         this.shotFromTower = this.shotFromTower.bind(this);
+        this.levelUp = this.levelUp.bind(this);
+        this.gameOver = this.gameOver.bind(this);
+        this.clearObstructions = this.clearObstructions.bind(this);
 
         events.on(Events.TICK, this.tick);
         events.on(Events.SHOT_FROM_TANK, this.shotFromTank);
         events.on(Events.SHOT_FROM_TOWER, this.shotFromTower);
+        events.on(Events.SCORE_TOTAL_LEVEL, this.levelUp);
+        events.on(Events.GAME_OVER, this.gameOver);
     }
 
     start() {
         this.gridInitialized = this.gridInitialized.bind(this);
         events.on(Events.GRID_INITIALIZED, this.gridInitialized);
+    }
+
+    clearObstructions() {
+        const rowNumber: number = this.screenRows - this.numRows;
+        this._grid.clearObstructionsBelow(rowNumber);
+        this._tank.container.x = window.innerWidth/2;
+        this._tank.container.y = rowNumber * Grid.TILE_SIZE + window.innerHeight/2;
+    }
+
+    gameOver() {
+        if (this._instructionText) {
+            this._instructionText.destroy();
+            this._instructionText = null;
+        }
+        if (this._levelText) {
+            this._levelText.destroy();
+            this._levelText = null;
+        }
+    }
+
+    levelUp(level: number) {
+        if (level <= 1) {
+            return;
+        }
+        const text = new Text(`Level ${level}`, {fill: 0xFF8811, fontFamily: 'Helvetica', fontSize: '30px'});
+        text.anchor.set(0.5, 0);
+        text.x = window.innerWidth / 2;
+        text.y = (this.screenRows - this.numRows) * Grid.TILE_SIZE;
+        this._levelText = text;
+        this.terrain.addChild(text);
     }
 
     gridInitialized() {
@@ -58,10 +95,11 @@ class Terrain {
             obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
         });
 
-        const text = new Text('Arrow keys move.\na, w, s, d shoots.', {fill: 0xFF8811, fontFamily: 'Helvetica', fontSize: '30px'});
+        const text = new Text('Arrow keys move.\na, w, s, d shoots.', {fill: 0xFF8811, fontFamily: 'Helvetica', fontSize: '24px'});
         text.anchor.set(0.5, 0);
         text.x = window.innerWidth / 2;
         text.y = 0;
+        this._instructionText = text;
         this.terrain.addChild(text);
     }
 
@@ -132,14 +170,23 @@ class Terrain {
             row.forEach((tile, column) => this.addTileToTerrain(tile, column, rowNumber));
             const obstacles: View[] = this._grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
+
+            if (this._levelText && cameraView.doesContain(this._levelText)) {
+                this.terrain.removeChild(this._levelText);
+                this.terrain.addChild(this._levelText);
+            }
+            if (this._levelText && cameraView.offCamera(this._levelText).bottom) {
+                this._levelText = null;
+            }
+
             // Make sure this._tank show up on top
             this._tank.removeFromParent(this.terrain);
             this._tank.addToParent(this.terrain);
+
             // TODO: destroy all paths
             const lastRow = this._grid.getObstaclesRowArray(rowNumber + this.screenRows);
             lastRow.forEach(obstacle => {
                 if (obstacle !== null && !(obstacle instanceof Rock)) {
-                    console.log(obstacle, 'hit');
                     events.emit(Events.GAME_OVER);
                 }
             });

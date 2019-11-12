@@ -15,7 +15,7 @@ interface Level {
 
 function createLevel(config: any): Level {
     let setting: Level = {
-        miles: 0.1,
+        miles: 0.25,
         scrollSpeed: 0.5,
         fireRateTower: 0.1,
         probabilityRock: 0,
