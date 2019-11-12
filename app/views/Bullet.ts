@@ -16,8 +16,6 @@ enum BulletSource {
     TOWER
 }
 
-let bullets: Bullet[] = [];
-
 class Bullet extends View {
     public container: Sprite;
     private readonly speed: number;
@@ -29,11 +27,6 @@ class Bullet extends View {
     private readonly range: number;
     private readonly _tank: Tank;
     private _grid: Grid;
-
-    static clear() {
-        bullets.forEach(bullet => bullet.destroy(false));
-        bullets = [];
-    }
 
     constructor(initial: EventsShoot, source: BulletSource = BulletSource.TANK, speed: number = 0.5) {
         super(0, 0);
@@ -51,8 +44,10 @@ class Bullet extends View {
         this.vy = Math.sin(initial.trajectory) * this.speed;
 
         this.tick = this.tick.bind(this);
+        this.destroy = this.destroy.bind(this);
+
         events.on(Events.TICK, this.tick);
-        bullets.push(this);
+        events.on(Events.BULLETS_CLEAR, this.destroy);
     }
 
     // TODO: create different types of bullets / mixins vs if statements based on source
@@ -74,12 +69,10 @@ class Bullet extends View {
         }
     }
 
-    destroy(splice = true) {
+    destroy() {
         events.off(Events.TICK, this.tick);
+        events.off(Events.BULLETS_CLEAR, this.destroy);
         this.container.destroy();
-        if (splice) {
-            bullets.splice(bullets.indexOf(this), 1);
-        }
     }
 
     convertPixelToTile(pixel: Point) {

@@ -4,6 +4,7 @@ import * as EventsEmitter from 'eev';
 const events = new EventsEmitter();
 
 enum Events {
+    BULLETS_CLEAR = 'bullets-clear',
     GAME_CONTINUE = 'game-continue',
     GAME_OVER = 'game-over',
     GAME_RESTART = 'game-restart',

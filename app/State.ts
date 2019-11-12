@@ -4,7 +4,6 @@ import {Grid} from './collections/grid';
 import {Engine} from './Engine';
 import {Events, events} from './Events';
 import {Score} from './models/Score';
-import {Bullet} from "./views/Bullet";
 
 enum States {
     PLAYING,
@@ -41,7 +40,7 @@ class State {
     }
 
     continueGame() {
-        Bullet.clear();
+        events.emit(Events.BULLETS_CLEAR);
         Terrain.getInstance().clearObstructions();
         Score.getInstance().clearPoints();
         this.state = States.PLAYING;
