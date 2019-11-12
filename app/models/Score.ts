@@ -32,7 +32,7 @@ class Score {
 
     clearPoints() {
         this._totalScore = 0;
-        events.emit(Events.SCORE_HIGH_SCORE, this._highScore);
+        events.emit(Events.SCORE_TOTAL_POINTS, this._totalScore);
     }
 
     clearLevels() {
