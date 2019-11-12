@@ -2,7 +2,7 @@ import {Container, Graphics, Point, Sprite} from 'pixi.js';
 
 import {createSpriteFromTexture} from '../utils';
 import {Events, events, EventsShoot} from '../Events';
-import {Directions} from '../user-interaction';
+import {Movement} from '../UserInteraction';
 import {Grid, Tile} from '../collections/grid';
 import {Boundary, cameraView} from './CameraView';
 import {Points} from '../models/Points';
@@ -56,46 +56,19 @@ class Tank extends View {
         this.hitContainer = square;
         this.container.addChild(square);
 
-        this.movement = this.movement.bind(this);
+        this.tankMove = this.tankMove.bind(this);
+        this.shoot = this.shoot.bind(this);
         this.tick = this.tick.bind(this);
 
-        events.on(Events.MOVEMENT, this.movement);
+        events.on(Events.TANK_MOVE, this.tankMove);
+        events.on(Events.TANK_SHOOT, this.shoot);
         events.on(Events.TICK, this.tick);
     }
 
-    movement(direction: Directions) {
-        switch (direction) {
-            case Directions.GO_LEFT:
-                this._vx = -this._speed;
-                break;
-            case Directions.GO_UP:
-                this._vy = -this._speed;
-                break;
-            case Directions.GO_RIGHT:
-                this._vx = this._speed;
-                break;
-            case Directions.GO_DOWN:
-                this._vy = this._speed;
-                break;
-            case Directions.STOP_LEFT:
-                this._vx = 0;
-                break;
-            case Directions.STOP_UP:
-                this._vy = 0;
-                break;
-            case Directions.STOP_RIGHT:
-                this._vx = 0;
-                break;
-            case Directions.STOP_DOWN:
-                this._vy = 0;
-                break;
-            case Directions.SHOOT_UP:
-            case Directions.SHOOT_RIGHT:
-            case Directions.SHOOT_DOWN:
-            case Directions.SHOOT_LEFT:
-                this.shoot(direction);
-                break;
-        }
+    tankMove(direction: Movement) {
+        const theta = Math.atan2(direction.y, direction.x);
+        this._vx = Math.cos(theta) * this._speed * direction.force;
+        this._vy = Math.sin(theta) * this._speed * direction.force;
     }
 
     tick(delta: number) {
@@ -147,29 +120,14 @@ class Tank extends View {
         return new Tile(Math.floor(pixel.x / Grid.TILE_SIZE), Math.floor(pixel.y / Grid.TILE_SIZE));
     }
 
-    private shoot(direction: Directions.SHOOT_LEFT | Directions.SHOOT_UP | Directions.SHOOT_RIGHT | Directions.SHOOT_DOWN) {
+    private shoot(shot: Movement) {
         this.sound.play();
-        let rotation = 0;
-        const adjust = 0;
-        switch (direction) {
-           case Directions.SHOOT_UP:
-                rotation = -Math.PI / 2 + adjust;
-                break;
-           case Directions.SHOOT_RIGHT:
-                rotation = adjust;
-                break;
-           case Directions.SHOOT_DOWN:
-                rotation = Math.PI / 2 + adjust;
-                break;
-           case Directions.SHOOT_LEFT:
-                rotation = Math.PI + adjust;
-                break;
-        }
+        let rotation = Math.atan2(shot.y, shot.x);
 
         this._turretRotation = rotation;
         this._turret.rotation = this._turretRotation - this.container.rotation;
 
-        events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation - adjust));
+        events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation));
         events.emit(Events.SCORE_INCREMENT_POINTS, Points.SHOT_FIRED);
     }
 }

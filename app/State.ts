@@ -1,4 +1,4 @@
-import {userInteraction} from './user-interaction';
+import {UserInteraction} from './UserInteraction';
 import {Terrain} from './views/terrain';
 import {Grid} from './collections/grid';
 import {Engine} from './Engine';
@@ -23,7 +23,7 @@ class State {
     }
 
     startGame() {
-        userInteraction.start();
+        UserInteraction.getInstance().start();
         Score.getInstance().start();
         Terrain.getInstance().start();
         Grid.getInstance().generateInitialLandscape();
