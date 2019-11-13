@@ -20,7 +20,6 @@ class Terrain {
     private static _terrain: Terrain = null;
     private _grid: Grid;
     private _levelText: Text;
-    private _instructionText: Text;
 
     static getInstance() {
         if (!this._terrain) {
@@ -64,10 +63,6 @@ class Terrain {
     }
 
     gameOver() {
-        if (this._instructionText) {
-            this._instructionText.destroy();
-            this._instructionText = null;
-        }
         if (this._levelText) {
             this._levelText.destroy();
             this._levelText = null;
@@ -94,13 +89,6 @@ class Terrain {
             const obstacles: View[] = this._grid.getObstaclesRowArray(rowNumber);
             obstacles.forEach((tile) => this.addObstacleToTerrain(tile));
         });
-
-        const text = new Text('Arrow keys move.\na, w, s, d shoots.', {fill: 0xFF8811, fontFamily: 'Helvetica', fontSize: '24px'});
-        text.anchor.set(0.5, 0);
-        text.x = window.innerWidth / 2;
-        text.y = 0;
-        this._instructionText = text;
-        this.terrain.addChild(text);
     }
 
     addTileToTerrain(tile: TilesPaths, column: number, rowNumber: number) {
