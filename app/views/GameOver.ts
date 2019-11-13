@@ -17,7 +17,7 @@ class GameOver {
         this._text.y = window.innerHeight / 2;
         app.stage.addChild(this._text);
 
-        this._choice = new Sprite();
+        this._choice = new Sprite(null);
         this._choice.anchor.set(0.5, 0.5);
         this._choice.y = window.innerHeight / 2 + this._text.height + 4;
         this._choice.x = window.innerWidth / 2;

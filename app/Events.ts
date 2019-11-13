@@ -1,5 +1,5 @@
 // @ts-ignore
-import * as EventsEmitter from 'eev';
+import EventsEmitter from 'eev';
 
 const events = new EventsEmitter();
 

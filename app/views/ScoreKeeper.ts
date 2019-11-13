@@ -2,6 +2,7 @@ import {Text} from 'pixi.js';
 
 import {app} from '../app';
 import {Events, events} from '../Events';
+import {version} from '../../version';
 
 class ScoreKeeper {
     private readonly text: Text;
@@ -22,6 +23,11 @@ class ScoreKeeper {
         this.textHighScore.x = window.innerWidth - this.textHighScore.width;
         this.textHighScore.y = 0;
         app.stage.addChild(this.textHighScore);
+
+        const versionText = new Text(`v${version}`, {fill: 0xFFFFFF, fontFamily: 'Helvetica', fontSize: '10px'});
+        versionText.y = window.innerHeight - versionText.height;
+        versionText.x = window.innerWidth - versionText.width;
+        app.stage.addChild(versionText);
 
         this.points = this.points.bind(this);
         this.miles = this.miles.bind(this);
