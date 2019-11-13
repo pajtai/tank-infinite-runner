@@ -42,6 +42,15 @@ class GameOver {
             events.emit(Events.GAME_RESTART);
         });
 
+        keepGoing.on('tap', () => {
+            this.destroy();
+            events.emit(Events.GAME_CONTINUE);
+        });
+        restart.on('tap', () => {
+            this.destroy();
+            events.emit(Events.GAME_RESTART);
+        });
+
         app.stage.addChild(this._choice);
     }
     private destroy() {

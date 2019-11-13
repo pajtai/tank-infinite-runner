@@ -10,6 +10,7 @@ import {View} from './View';
 import * as bang from '../sounds/270343__littlerobotsoundfactory__shoot-01.wav';
 import {Sound} from '../Sound';
 import {app} from '../app';
+import {Time} from '../models/Time';
 
 class Tank extends View {
     public readonly hitContainer: Container;
@@ -24,6 +25,8 @@ class Tank extends View {
     private readonly _speed: number = 0.2;
     private sound: any;
     private _grid: Grid;
+    private _coolOff: number = 100;
+    private _lastFire: Time = new Time();
 
     static getInstance() {
         if (!Tank._tank) {
@@ -40,6 +43,7 @@ class Tank extends View {
         this._base.anchor.set(0.5, 0.5);
         this._turret = createSpriteFromTexture(app.loader.resources.tankTurret.texture, 0, 0);
         this._turret.anchor.set(0.5, 0.5);
+        this._lastFire.markTime();
 
         this._base.rotation = -Math.PI / 2;
         this.container.addChild(this._base);
@@ -67,8 +71,8 @@ class Tank extends View {
 
     tankMove(direction: Movement) {
         const theta = Math.atan2(direction.y, direction.x);
-        this._vx = Math.cos(theta) * this._speed * direction.force;
-        this._vy = Math.sin(theta) * this._speed * direction.force;
+        this._vx = Math.cos(theta) * this._speed * Math.min(1, direction.force);
+        this._vy = Math.sin(theta) * this._speed * Math.min(1, direction.force);
     }
 
     tick(delta: number) {
@@ -121,6 +125,11 @@ class Tank extends View {
     }
 
     private shoot(shot: Movement) {
+        this._lastFire.markTime();
+        if (this._lastFire.timeSinceLastClear() < this._coolOff) {
+            return;
+        }
+        this._lastFire.clear();
         this.sound.play();
         let rotation = Math.atan2(shot.y, shot.x);
 
@@ -128,7 +137,6 @@ class Tank extends View {
         this._turret.rotation = this._turretRotation - this.container.rotation;
 
         events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation));
-        events.emit(Events.SCORE_INCREMENT_POINTS, Points.SHOT_FIRED);
     }
 }
 

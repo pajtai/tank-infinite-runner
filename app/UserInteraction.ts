@@ -26,27 +26,50 @@ class UserInteraction {
     constructor() {
         this.downListener = this.downListener.bind(this);
         this.upListener = this.upListener.bind(this);
-        this._joysticks = joystick.create({
-            multitouch: false,
-            maxNumberOfNipples: 1
-        });
-        // force 1 is full speed
+
+
         this.joystickMove = this.joystickMove.bind(this);
+        this.gameOver = this.gameOver.bind(this);
+        this.createJoysticks = this.createJoysticks.bind(this);
+
+        this.createJoysticks();
+
+        events.on(Events.GAME_OVER, this.gameOver);
+        events.on(Events.GAME_RESTART, this.createJoysticks);
+        events.on(Events.GAME_CONTINUE, this.createJoysticks);
+    }
+
+    createJoysticks() {
+        this._joysticks = joystick.create({
+            multitouch: true,
+            maxNumberOfNipples: 2
+        });
         this._joysticks.on('added', (evt: any, joystick: any) => {
             joystick.on('move', this.joystickMove);
         });
     }
 
+    gameOver() {
+        this._joysticks.destroy();
+        events.emit(Events.TANK_MOVE, {
+            x: 0, y: 0, force: 0
+        });
+        events.emit(Events.TANK_SHOOT, {
+            x: 0, y: 0, force: 0
+        });
+    }
+
     joystickMove(evt: any, data: any) {
+        const event =data.position.x <= window.innerWidth/2 ? Events.TANK_SHOOT : Events.TANK_MOVE;
         if (data.force > 0.5 && data.angle && data.angle.radian) {
             const radian = data.angle.radian;
-            events.emit(Events.TANK_MOVE, {
+            events.emit(event, {
                 x: Math.cos(radian),
                 y: -Math.sin(radian),
                 force: data.force
             });
         } else {
-            events.emit(Events.TANK_MOVE, {
+            events.emit(event, {
                 x: 0,
                 y: 0,
                 force: 0
