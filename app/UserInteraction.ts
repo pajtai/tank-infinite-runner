@@ -15,6 +15,7 @@ class UserInteraction {
     private _shooting: Movement = {x: 0, y: 0, force: 0};
 
     private static _userInteraction: UserInteraction;
+    private _joysticksArray: any = [];
 
     static getInstance() {
         if (!UserInteraction._userInteraction) {
@@ -46,11 +47,16 @@ class UserInteraction {
         });
         this._joysticks.on('added', (evt: any, joystick: any) => {
             joystick.on('move', this.joystickMove);
+            this._joysticksArray.push(joystick);
         });
     }
 
     gameOver() {
         this._joysticks.destroy();
+        this._joysticksArray.forEach((joystick: any) => {
+            joystick && joystick.destroy();
+        });
+        this._joysticksArray = [];
         events.emit(Events.TANK_MOVE, {
             x: 0, y: 0, force: 0
         });
