@@ -2,7 +2,8 @@ import {Text} from 'pixi.js';
 
 import {app} from '../app';
 import {Events, events} from '../Events';
-import {version} from '../../version';
+const pkg = require('../../package.json');
+const version = pkg.version;
 
 class ScoreKeeper {
     private readonly text: Text;

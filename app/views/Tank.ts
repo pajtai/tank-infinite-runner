@@ -5,12 +5,12 @@ import {Events, events, EventsShoot} from '../Events';
 import {Movement} from '../UserInteraction';
 import {Grid, Tile} from '../collections/grid';
 import {Boundary, cameraView} from './CameraView';
-import {Points} from '../models/Points';
 import {View} from './View';
 import * as bang from '../sounds/270343__littlerobotsoundfactory__shoot-01.wav';
 import {Sound} from '../Sound';
 import {app} from '../app';
 import {Time} from '../models/Time';
+import {textures} from '../textures';
 
 class Tank extends View {
     public readonly hitContainer: Container;
@@ -39,9 +39,11 @@ class Tank extends View {
         super(x, y);
         this._grid = Grid.getInstance();
         this.sound = new Sound(bang);
-        this._base = createSpriteFromTexture(app.loader.resources.tankBase.texture, 0, 0);
+        // @ts-ignore
+        this._base = createSpriteFromTexture(app.loader.resources[textures.tankBase], 0, 0);
         this._base.anchor.set(0.5, 0.5);
-        this._turret = createSpriteFromTexture(app.loader.resources.tankTurret.texture, 0, 0);
+        // @ts-ignore
+        this._turret = createSpriteFromTexture(app.loader.resources[textures.tankTurret], 0, 0);
         this._turret.anchor.set(0.5, 0.5);
         this._lastFire.markTime();
 

@@ -10,6 +10,7 @@ import {View} from './View';
 import {Tank} from './Tank';
 import {Score} from '../models/Score';
 import {app} from '../app';
+import {textures} from '../textures';
 
 enum BulletSource {
     TANK,
@@ -36,7 +37,8 @@ class Bullet extends View {
         this.initialY = initial.y;
         this.range = Score.getInstance().getLevel().rangeTank;
         this.speed = speed;
-        this.container = createSpriteFromTexture(app.loader.resources.BULLET.texture, initial.x, initial.y);
+        // @ts-ignore
+        this.container = createSpriteFromTexture(app.loader.resources[textures.BULLET], initial.x, initial.y);
         this.container.anchor.set(0.5, 0.5);
         this.source = source;
 

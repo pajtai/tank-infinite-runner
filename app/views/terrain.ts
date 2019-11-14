@@ -9,6 +9,7 @@ import {Bullet, BulletSource} from './Bullet';
 import {Points} from '../models/Points';
 import {View} from './View';
 import {Rock} from './Rock';
+import {textures} from '../textures';
 
 // TODO: this class is too big
 class Terrain {
@@ -92,47 +93,47 @@ class Terrain {
     }
 
     addTileToTerrain(tile: TilesPaths, column: number, rowNumber: number) {
-        let pattern: Texture;
+        let pattern: any;
         // TODO: no need for switch, just app.loader.resources[variable].texture
         switch (tile) {
             case TilesPaths.PATH_UP_LH:
-                pattern = app.loader.resources.PATH_UP_LH.texture;
+                pattern = app.loader.resources[textures.PATH_UP_LH];
                 break;
             case TilesPaths.PATH_UP_RH:
-                pattern = app.loader.resources.PATH_UP_RH.texture;
+                pattern = app.loader.resources[textures.PATH_UP_RH];
                 break;
             case TilesPaths.PATH_LEFT_TURN_LOWER_BIG:
-                pattern = app.loader.resources.PATH_LEFT_TURN_LOWER_BIG.texture;
+                pattern = app.loader.resources[textures.PATH_LEFT_TURN_LOWER_BIG];
                 break;
             case TilesPaths.PATH_LEFT_TURN_LOWER_SMALL:
-                pattern = app.loader.resources.PATH_LEFT_TURN_LOWER_SMALL.texture;
+                pattern = app.loader.resources[textures.PATH_LEFT_TURN_LOWER_SMALL];
                 break;
             case TilesPaths.PATH_RIGHT_TURN_LOWER_BIG:
-                pattern = app.loader.resources.PATH_RIGHT_TURN_LOWER_BIG.texture;
+                pattern = app.loader.resources[textures.PATH_RIGHT_TURN_LOWER_BIG];
                 break;
             case TilesPaths.PATH_RIGHT_TURN_LOWER_SMALL:
-                pattern = app.loader.resources.PATH_RIGHT_TURN_LOWER_SMALL.texture;
+                pattern = app.loader.resources[textures.PATH_RIGHT_TURN_LOWER_SMALL];
                 break;
             case TilesPaths.PATH_LEFT_TURN_UPPER_BIG:
-                pattern = app.loader.resources.PATH_LEFT_TURN_UPPER_BIG.texture;
+                pattern = app.loader.resources[textures.PATH_LEFT_TURN_UPPER_BIG];
                 break;
             case TilesPaths.PATH_LEFT_TURN_UPPER_SMALL:
-                pattern = app.loader.resources.PATH_LEFT_TURN_UPPER_SMALL.texture;
+                pattern = app.loader.resources[textures.PATH_LEFT_TURN_UPPER_SMALL];
                 break;
             case TilesPaths.PATH_RIGHT_TURN_UPPER_BIG:
-                pattern = app.loader.resources.PATH_RIGHT_TURN_UPPER_BIG.texture;
+                pattern = app.loader.resources[textures.PATH_RIGHT_TURN_UPPER_BIG];
                 break;
             case TilesPaths.PATH_RIGHT_TURN_UPPER_SMALL:
-                pattern = app.loader.resources.PATH_RIGHT_TURN_UPPER_SMALL.texture;
+                pattern = app.loader.resources[textures.PATH_RIGHT_TURN_UPPER_SMALL];
                 break;
             case TilesPaths.PATH_SIDE_LOWER:
-                pattern = app.loader.resources.PATH_SIDE_LOWER.texture;
+                pattern = app.loader.resources[textures.PATH_SIDE_LOWER];
                 break;
             case TilesPaths.PATH_SIDE_UPPER:
-                pattern = app.loader.resources.PATH_SIDE_UPPER.texture;
+                pattern = app.loader.resources[textures.PATH_SIDE_UPPER];
                 break;
             default:
-                pattern = app.loader.resources.GRASS.texture;
+                pattern = app.loader.resources[textures.GRASS];
                 break;
         }
         // TODO: add column / row conversion to pixels as a utility

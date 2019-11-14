@@ -8,6 +8,7 @@ import {Events, events, EventsShoot} from '../Events';
 import {Score} from '../models/Score';
 import {Level} from '../models/Levels';
 import {app} from '../app';
+import {textures} from '../textures';
 
 class Tower extends View {
     public readonly container: Container;
@@ -32,8 +33,10 @@ class Tower extends View {
         this.damage = level.damageBullet;
         this.fireRate = level.fireRateTower;
 
-        this._base = createSpriteFromTexture(app.loader.resources.towerBase.texture);
-        this._turret = createSpriteFromTexture(app.loader.resources.towerTurret.texture);
+        // @ts-ignore
+        this._base = createSpriteFromTexture(app.loader.resources[textures.towerBase]);
+        // @ts-ignore
+        this._turret = createSpriteFromTexture(app.loader.resources[textures.towerTurret]);
         this._turret.x = Grid.TILE_SIZE/2;
         this._turret.y = Grid.TILE_SIZE/2;
         this._turret.anchor.set(0.5, 0.5);
