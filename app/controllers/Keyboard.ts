@@ -43,18 +43,18 @@ abstract class Keyboard {
     }
 
     subscribe() {
-        window.addEventListener(
+        document.addEventListener(
             'keydown', this.downHandler, false
         );
-        window.addEventListener(
+        document.addEventListener(
             'keyup', this.upHandler, false
         );
     }
 
 
     unsubscribe() {
-        window.removeEventListener('keydown', this.downHandler);
-        window.removeEventListener('keyup', this.upHandler);
+        document.removeEventListener('keydown', this.downHandler);
+        document.removeEventListener('keyup', this.upHandler);
     }
 }
 
