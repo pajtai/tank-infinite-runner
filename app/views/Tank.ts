@@ -2,7 +2,7 @@ import {Container, Graphics, Point, Sprite} from 'pixi.js';
 
 import {createSpriteFromTexture} from '../utils';
 import {Events, events, EventsShoot} from '../Events';
-import {Movement} from '../UserInteraction';
+import {Movement} from '../controllers/UserInteraction';
 import {Grid, Tile} from '../collections/grid';
 import {Boundary, cameraView} from './CameraView';
 import {View} from './View';
@@ -22,6 +22,7 @@ class Tank extends View {
 
     private _vx: number = 0;
     private _vy: number = 0;
+    private _shooting: Movement = {x: 0, y: 0, force: 0};
     private readonly _speed: number = 0.2;
     private sound: any;
     private _grid: Grid;
@@ -89,6 +90,7 @@ class Tank extends View {
         if (offCamera.bottom) {
             events.emit(Events.GAME_OVER);
         }
+        this.tryAndShoot();
         if (!this._vx && !this._vy) {
             return;
         }
@@ -127,19 +129,26 @@ class Tank extends View {
     }
 
     private shoot(shot: Movement) {
-        this._lastFire.markTime();
-        if (this._lastFire.timeSinceLastClear() < this._coolOff) {
-            return;
-        }
-        this._lastFire.clear();
-        this.sound.play();
-        let rotation = Math.atan2(shot.y, shot.x);
+        this._shooting = shot;
+   }
 
-        this._turretRotation = rotation;
-        this._turret.rotation = this._turretRotation - this.container.rotation;
+   private tryAndShoot() {
+       this._lastFire.markTime();
+       if (this._lastFire.timeSinceLastClear() < this._coolOff) {
+           return;
+       }
+       if (!this._shooting.force) {
+        return;
+       }
+       this._lastFire.clear();
+       this.sound.play();
+       let rotation = Math.atan2(this._shooting.y, this._shooting.x);
 
-        events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation));
-    }
+       this._turretRotation = rotation;
+       this._turret.rotation = this._turretRotation - this.container.rotation;
+
+       events.emit(Events.SHOT_FROM_TANK, new EventsShoot(this.container.x , this.container.y, rotation));
+   }
 }
 
 

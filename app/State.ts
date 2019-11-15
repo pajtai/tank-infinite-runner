@@ -1,4 +1,4 @@
-import {UserInteraction} from './UserInteraction';
+import {UserInteraction} from './controllers/UserInteraction';
 import {Terrain} from './views/terrain';
 import {Grid} from './collections/grid';
 import {Engine} from './Engine';
