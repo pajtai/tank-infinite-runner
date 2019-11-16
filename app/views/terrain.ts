@@ -1,7 +1,7 @@
 import {events, Events, EventsShoot} from '../Events';
 import {Grid, TilesPaths} from '../collections/grid';
 import {app} from '../app';
-import {Container, Text, Texture} from 'pixi.js';
+import {Container, Text} from 'pixi.js';
 import {createSpriteFromTexture} from '../utils';
 import {Tank} from './Tank';
 import {cameraView} from './CameraView';
@@ -10,6 +10,8 @@ import {Points} from '../models/Points';
 import {View} from './View';
 import {Rock} from './Rock';
 import {textures} from '../textures';
+import {BulletTank} from './BulletTank';
+import {BulletTower} from "./BulletTower";
 
 // TODO: this class is too big
 class Terrain {
@@ -183,12 +185,12 @@ class Terrain {
     }
 
     shotFromTank(initial: EventsShoot) {
-        const bullet = new Bullet(initial);
+        const bullet = new BulletTank(initial);
         bullet.addToParent(this.terrain);
     }
 
     shotFromTower(initial: EventsShoot) {
-        const bullet = new Bullet(initial, BulletSource.TOWER, 0.2);
+        const bullet = new BulletTower(initial);
         bullet.addToParent(this.terrain);
     }
 }
