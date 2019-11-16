@@ -1,14 +1,15 @@
 import {Movement} from './UserInteraction';
 
 abstract class Keyboard {
-    protected abstract value: string;
+    protected value: string;
 
     protected _isUp: boolean;
     protected _isDown: boolean;
     protected _movement: Movement;
 
-    constructor(movement: Movement) {
+    constructor(movement: Movement, value: string) {
         this._movement = movement;
+        this.value = value;
         this._isDown = false;
         this._isUp = true;
         this.downHandler = this.downHandler.bind(this);

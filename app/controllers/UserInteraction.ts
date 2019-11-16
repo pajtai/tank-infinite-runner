@@ -10,8 +10,6 @@ interface Movement {
 }
 
 class UpKey extends Keyboard {
-    protected value: string = 'ArrowUp';
-
     press(): void {
         this._movement.y = -1;
         this._movement.force = 1;
@@ -29,8 +27,6 @@ class UpKey extends Keyboard {
 }
 
 class DownKey extends Keyboard {
-    protected value: string = 'ArrowDown';
-
     press(): void {
         this._movement.y = 1;
         this._movement.force = 1;
@@ -48,8 +44,6 @@ class DownKey extends Keyboard {
 }
 
 class RightKey extends Keyboard {
-    protected value: string = 'ArrowRight';
-
     press(): void {
         this._movement.x = 1;
         this._movement.force = 1
@@ -66,8 +60,6 @@ class RightKey extends Keyboard {
 }
 
 class LeftKey extends Keyboard {
-    protected value: string = 'ArrowLeft';
-
     press(): void {
         this._movement.x = -1;
         this._movement.force = 1;
@@ -84,8 +76,6 @@ class LeftKey extends Keyboard {
 }
 
 class ShootUpKey extends Keyboard {
-    protected value: string = 'w';
-
     press(): void {
         this._movement.y = -1;
         this._movement.force = 1;
@@ -102,8 +92,6 @@ class ShootUpKey extends Keyboard {
 }
 
 class ShootDownKey extends Keyboard {
-    protected value: string = 's';
-
     press(): void {
         this._movement.y = 1;
         this._movement.force = 1;
@@ -120,8 +108,6 @@ class ShootDownKey extends Keyboard {
 }
 
 class ShootRightKey extends Keyboard {
-    protected value: string = 'd';
-
     press(): void {
         this._movement.x = 1;
         this._movement.force = 1;
@@ -138,8 +124,6 @@ class ShootRightKey extends Keyboard {
 }
 
 class ShootLeftKey extends Keyboard {
-    protected value: string = 'a';
-
     press(): void {
         this._movement.x = -1;
         this._movement.force = 1;
@@ -184,15 +168,15 @@ class UserInteraction {
     start() {
         this.createJoysticks();
 
-        new UpKey(this._movement);
-        new DownKey(this._movement);
-        new LeftKey(this._movement);
-        new RightKey(this._movement);
+        new UpKey(this._movement, 'ArrowUp');
+        new DownKey(this._movement, 'ArrowDown');
+        new LeftKey(this._movement, 'ArrowLeft');
+        new RightKey(this._movement, 'ArrowRight');
 
-        new ShootUpKey(this._shooting);
-        new ShootDownKey(this._shooting);
-        new ShootLeftKey(this._shooting);
-        new ShootRightKey(this._shooting);
+        new ShootUpKey(this._shooting, 'w');
+        new ShootDownKey(this._shooting, 's');
+        new ShootLeftKey(this._shooting, 'a');
+        new ShootRightKey(this._shooting, 'd');
     }
 
     createJoysticks() {

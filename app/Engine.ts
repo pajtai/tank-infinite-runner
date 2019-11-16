@@ -1,6 +1,6 @@
 import { app } from './app';
 import { events, Events } from './Events';
-import { Time } from './models/time';
+import { Time } from './models/Time';
 import {ScoreKeeper} from './views/ScoreKeeper';
 import {GameOver} from './views/GameOver';
 import {State, States} from './State';

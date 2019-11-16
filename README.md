@@ -35,6 +35,7 @@ Initially you start with just wall. Towers that shoot at you are added. Then air
 * [x] Continue after game over
 * [x] Mobile, 2 thumbs one for direction one for shooting
 * [x] Diagonal shooting
+* [x] Towers can hit rocks and each other
 * [ ] Better hit detection
 * [ ] Tower rotates smoothly to tank
 * [ ] Tower bullets should also hit rocks
