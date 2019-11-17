@@ -25,6 +25,7 @@ class State {
         Score.getInstance().start();
         Terrain.getInstance().start();
         Grid.getInstance().generateInitialLandscape();
+        Terrain.getInstance().clearObstructions();
         Engine.getInstance().start();
 
         const splash = document.getElementById('splash');
