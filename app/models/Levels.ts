@@ -36,7 +36,7 @@ function createLevel(config: any): Level {
 class Levels {
     static levels:Level[] = [
         createLevel({
-            miles: 0.05,
+            miles: 0.01,
             probabilityRock: 0.1,
             probabilityTower: 0
         }),
