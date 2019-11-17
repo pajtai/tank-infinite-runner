@@ -21,7 +21,8 @@ const textures = {
     tankTurret: 'towerDefense_tile292.png',
 
     ROCK: 'towerDefense_tile136.png',
-    BULLET: 'towerDefense_tile272.png'
+    BULLET: 'towerDefense_tile272.png',
+    ROCKET: 'towerDefense_tile252.png'
 };
 
 export {textures};

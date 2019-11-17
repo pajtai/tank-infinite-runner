@@ -3,6 +3,7 @@ interface Level {
     scrollSpeed: number,
     fireRateTower: number,
     probabilityRock: number,
+    probabilityRocket: number,
     probabilityTower: number,
     probabilitySoldier: number,
     probabilityTank: number,
@@ -19,6 +20,7 @@ function createLevel(config: any): Level {
         scrollSpeed: 0.5,
         fireRateTower: 0.1,
         probabilityRock: 0,
+        probabilityRocket: 0,
         probabilityTower: 0,
         probabilitySoldier: 0,
         probabilityTank: 0,
@@ -37,6 +39,7 @@ class Levels {
     static levels:Level[] = [
         createLevel({
             probabilityRock: 0.1,
+            probabilityRocket: 0.1,
             probabilityTower: 0.5
         }),
         createLevel({

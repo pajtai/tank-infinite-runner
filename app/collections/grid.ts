@@ -6,6 +6,7 @@ import {Levels} from '../models/Levels';
 import {Rock} from '../views/Rock';
 import {View} from '../views/View';
 import {Tower} from '../views/Tower';
+import {Rocket} from "../views/Rocket";
 
 enum TilesPaths {
     GRASS,
@@ -121,13 +122,19 @@ class Grid {
         for (let column = 0; column < this.columns; ++column) {
             let rockChance = 0;
             let towerChance = 0;
+            let rocketChance = 0;
             if (row < 5) {
                 const level = Levels.getLevel(this._level);
                 rockChance = level.probabilityRock;
                 towerChance = level.probabilityTower;
+                rocketChance = level.probabilityRocket;
             }
             if (paths[column] === TilesPaths.GRASS) {
-                currentRowArray.push(Math.random() < rockChance ? new Rock(column, row) : null);
+                if (Math.random() < rocketChance) {
+                    currentRowArray.push(new Rocket(column, row));
+                } else {
+                    currentRowArray.push(Math.random() < rockChance ? new Rock(column, row) : null);
+                }
             } else if (this.isBigCorner(paths[column])) {
                 currentRowArray.push(Math.random() < towerChance ? new Tower(column, row): null);
             } else {

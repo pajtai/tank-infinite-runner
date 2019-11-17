@@ -5,13 +5,12 @@ import {Container, Text} from 'pixi.js';
 import {createSpriteFromTexture} from '../utils';
 import {Tank} from './Tank';
 import {cameraView} from './CameraView';
-import {Bullet, BulletSource} from './Bullet';
 import {Points} from '../models/Points';
 import {View} from './View';
 import {Rock} from './Rock';
 import {textures} from '../textures';
 import {BulletTank} from './BulletTank';
-import {BulletTower} from "./BulletTower";
+import {BulletTower} from './BulletTower';
 
 // TODO: this class is too big
 class Terrain {
