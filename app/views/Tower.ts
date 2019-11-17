@@ -72,7 +72,7 @@ class Tower extends View {
     }
 
     private shoot(direction: number) {
-        events.emit(Events.SHOT_FROM_TOWER, new EventsShoot(this.x, this.y, direction, this));
+        events.emit(Events.SHOT_FROM_TOWER, new EventsShoot(this.x + Grid.TILE_SIZE/2, this.y + Grid.TILE_SIZE/2, direction, this));
     }
 }
 
