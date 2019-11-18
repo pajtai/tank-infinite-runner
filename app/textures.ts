@@ -15,10 +15,11 @@ const textures = {
     PATH_LEFT_TURN_UPPER_SMALL: 'towerDefense_tile046.png',
     PATH_RIGHT_TURN_UPPER_SMALL: 'towerDefense_tile048.png',
 
-    towerBase: 'towerDefense_tile181.png',
-    towerTurret: 'towerDefense_tile249.png',
-    tankBase: 'towerDefense_tile269.png',
-    tankTurret: 'towerDefense_tile292.png',
+    TOWER_BASE: 'towerDefense_tile181.png',
+    TOWER_TURRET: 'towerDefense_tile249.png',
+    TOWER_ROCKET: 'towerDefense_tile229.png',
+    TANK_BASE: 'towerDefense_tile269.png',
+    TANK_TURRET: 'towerDefense_tile292.png',
 
     ROCK: 'towerDefense_tile136.png',
     BULLET: 'towerDefense_tile272.png',

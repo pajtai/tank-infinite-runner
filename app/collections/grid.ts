@@ -6,7 +6,8 @@ import {Levels} from '../models/Levels';
 import {Rock} from '../views/Rock';
 import {View} from '../views/View';
 import {Tower} from '../views/Tower';
-import {Rocket} from "../views/Rocket";
+import {Rocket} from '../views/Rocket';
+import {TowerRocket} from '../views/TowerRocket';
 
 enum TilesPaths {
     GRASS,
@@ -131,7 +132,7 @@ class Grid {
             }
             if (paths[column] === TilesPaths.GRASS) {
                 if (Math.random() < rocketChance) {
-                    currentRowArray.push(new Rocket(column, row));
+                    currentRowArray.push(new TowerRocket(column, row));
                 } else {
                     currentRowArray.push(Math.random() < rockChance ? new Rock(column, row) : null);
                 }

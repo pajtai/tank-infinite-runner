@@ -34,9 +34,9 @@ class Tower extends View {
         this.fireRate = level.fireRateTower;
 
         // @ts-ignore
-        this._base = createSpriteFromTexture(app.loader.resources[textures.towerBase]);
+        this._base = createSpriteFromTexture(app.loader.resources[textures.TOWER_BASE]);
         // @ts-ignore
-        this._turret = createSpriteFromTexture(app.loader.resources[textures.towerTurret]);
+        this._turret = createSpriteFromTexture(app.loader.resources[textures.TOWER_TURRET]);
         this._turret.x = Grid.TILE_SIZE/2;
         this._turret.y = Grid.TILE_SIZE/2;
         this._turret.anchor.set(0.5, 0.5);

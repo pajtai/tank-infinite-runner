@@ -7,10 +7,11 @@ import {Tank} from './Tank';
 import {cameraView} from './CameraView';
 import {Points} from '../models/Points';
 import {View} from './View';
-import {Rock} from './Rock';
 import {textures} from '../textures';
 import {BulletTank} from './BulletTank';
 import {BulletTower} from './BulletTower';
+import {TowerRocket} from "./TowerRocket";
+import {Rocket} from "./Rocket";
 
 // TODO: this class is too big
 class Terrain {
@@ -146,6 +147,9 @@ class Terrain {
             return;
         }
         tile.addToParent(this.terrain);
+        if (tile instanceof TowerRocket) {
+            tile.rocket.addToParent(this.terrain);
+        }
     }
 
     tick(delta: number) {
@@ -176,9 +180,7 @@ class Terrain {
             // TODO: destroy all paths
             const lastRow = this._grid.getObstaclesRowArray(rowNumber + this.screenRows);
             lastRow.forEach(obstacle => {
-                if (obstacle !== null && !(obstacle instanceof Rock)) {
-                    events.emit(Events.GAME_OVER);
-                }
+                obstacle && obstacle.destroy();
             });
         }
     }

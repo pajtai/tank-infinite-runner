@@ -41,10 +41,10 @@ class Tank extends View {
         this._grid = Grid.getInstance();
         this.sound = new Sound(bang);
         // @ts-ignore
-        this._base = createSpriteFromTexture(app.loader.resources[textures.tankBase], 0, 0);
+        this._base = createSpriteFromTexture(app.loader.resources[textures.TANK_BASE], 0, 0);
         this._base.anchor.set(0.5, 0.5);
         // @ts-ignore
-        this._turret = createSpriteFromTexture(app.loader.resources[textures.tankTurret], 0, 0);
+        this._turret = createSpriteFromTexture(app.loader.resources[textures.TANK_TURRET], 0, 0);
         this._turret.anchor.set(0.5, 0.5);
         this._lastFire.markTime();
 
