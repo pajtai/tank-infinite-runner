@@ -6,7 +6,6 @@ import {Levels} from '../models/Levels';
 import {Rock} from '../views/Rock';
 import {View} from '../views/View';
 import {Tower} from '../views/Tower';
-import {Rocket} from '../views/Rocket';
 import {TowerRocket} from '../views/TowerRocket';
 
 enum TilesPaths {
@@ -153,7 +152,7 @@ class Grid {
             obstacle.destroy();
             events.emit(Events.SCORE_INCREMENT_POINTS, Points.DESTROY_ROCK);
         }
-        if (obstacle instanceof Tower) {
+        if (obstacle instanceof Tower || obstacle instanceof TowerRocket) {
             const health = obstacle.hit();
             if (health <= 0) {
                 this.grid2Obstacles[tile.row][tile.column] = null;

@@ -9,7 +9,6 @@ import {Events, events} from '../Events';
 import {Terrain} from './terrain';
 
 class Rocket extends View {
-    public static inFlight: boolean = false;
     private static rockets: Rocket[] = [];
 
     private readonly _tank: Tank;
@@ -45,11 +44,12 @@ class Rocket extends View {
         events.on(Events.TICK, this.tick);
     }
 
+    isFlying() {
+        return this._launched;
+    }
+
     destroy() {
         super.destroy();
-        if (this._launched) {
-            Rocket.inFlight = false;
-        }
         const index = Rocket.rockets.indexOf(this);
         if (index > -1) {
             Rocket.rockets.splice(index, 1);
@@ -57,15 +57,7 @@ class Rocket extends View {
         events.off(Events.TICK, this.tick);
     }
 
-    hit() {
-        this.destroy();
-    }
-
     launch() {
-        if (Rocket.inFlight) {
-            return;
-        }
-        Rocket.inFlight = true;
         this._launched = true;
     }
 
@@ -94,6 +86,10 @@ class Rocket extends View {
         if (pointIsInsideRectangle(new Point(x, y), this._tank.container)) {
             events.emit(Events.GAME_OVER);
         }
+    }
+
+    getPoint() {
+        return new Point(this.container.x + this._rocket.x, this.container.y + this._rocket.y);
     }
 }
 

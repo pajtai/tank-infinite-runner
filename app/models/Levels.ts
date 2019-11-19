@@ -8,6 +8,7 @@ interface Level {
     probabilitySoldier: number,
     probabilityTank: number,
     probabilityAirplane: number,
+    rangeRocket: number,
     rangeTower: number,
     rangeTank: number,
     healthTower: number,
@@ -25,6 +26,7 @@ function createLevel(config: any): Level {
         probabilitySoldier: 0,
         probabilityTank: 0,
         probabilityAirplane: 0,
+        rangeRocket: 64 * 5,
         rangeTower: 64 * 4,
         rangeTank: 64 * 5,
         healthTower: 100,
@@ -39,40 +41,41 @@ class Levels {
     static levels:Level[] = [
         createLevel({
             probabilityRock: 0.1,
+            probabilityRocket: 0.01,
             probabilityTower: 0.5
         }),
         createLevel({
             probabilityRock: 0.1,
             probabilityTower: 0.5,
-            probabilityRocket: 0.01,
+            probabilityRocket: 0.02,
             rangeTower: 64 * 5
         }),
         createLevel({
             probabilityRock: 0.1,
             probabilityTower: 0.5,
-            probabilityRocket: 0.01,
+            probabilityRocket: 0.03,
             rangeTower: 64 * 6
         }),
         createLevel({
             probabilityRock: 0.1,
-            probabilityRocket: 0.01,
+            probabilityRocket: 0.04,
             probabilityTower: 0.5,
             rangeTower: 64 * 6,
             rangeTank: 64 * 4
         }),
         createLevel({
             probabilityRock: 0.1,
-            probabilityRocket: 0.01,
+            probabilityRocket: 0.05,
             probabilityTower: 0.5,
             rangeTower: 64 * 6,
             rangeTank: 64 * 3
         }),
         createLevel({
             probabilityRock: 0.1,
-            probabilityRocket: 0.01,
+            probabilityRocket: 0.06,
             probabilityTower: 0.5,
             rangeTower: 64 * 6,
-            rangeTank: 64
+            rangeTank: 64 * 3
         })
     ];
 
