@@ -141,7 +141,7 @@ class Tank extends View {
         return;
        }
        this._lastFire.clear();
-       this.sound.play();
+       // this.sound.play();
        let rotation = Math.atan2(this._shooting.y, this._shooting.x);
 
        this._turretRotation = rotation;

@@ -39,33 +39,37 @@ class Levels {
     static levels:Level[] = [
         createLevel({
             probabilityRock: 0.1,
-            probabilityRocket: 0.1,
             probabilityTower: 0.5
         }),
         createLevel({
             probabilityRock: 0.1,
             probabilityTower: 0.5,
+            probabilityRocket: 0.01,
             rangeTower: 64 * 5
         }),
         createLevel({
             probabilityRock: 0.1,
             probabilityTower: 0.5,
+            probabilityRocket: 0.01,
             rangeTower: 64 * 6
         }),
         createLevel({
             probabilityRock: 0.1,
+            probabilityRocket: 0.01,
             probabilityTower: 0.5,
             rangeTower: 64 * 6,
             rangeTank: 64 * 4
         }),
         createLevel({
             probabilityRock: 0.1,
+            probabilityRocket: 0.01,
             probabilityTower: 0.5,
             rangeTower: 64 * 6,
             rangeTank: 64 * 3
         }),
         createLevel({
             probabilityRock: 0.1,
+            probabilityRocket: 0.01,
             probabilityTower: 0.5,
             rangeTower: 64 * 6,
             rangeTank: 64

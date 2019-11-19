@@ -4,18 +4,11 @@ import {Sprite, Point} from 'pixi.js';
 import {events, Events, EventsShoot} from '../Events';
 import {Grid, Tile} from '../collections/grid';
 
-import {createSpriteFromTexture, distanceBetweenPoints, pointIsInsideRectangle, toPoint} from '../utils';
-import {cameraView} from './CameraView';
+import {createSpriteFromTexture} from '../utils';
 import {View} from './View';
-import {Tank} from './Tank';
 import {Score} from '../models/Score';
 import {app} from '../app';
 import {textures} from '../textures';
-
-enum BulletSource {
-    TANK,
-    TOWER
-}
 
 abstract class Bullet extends View {
     public container: Sprite;
@@ -62,4 +55,4 @@ abstract class Bullet extends View {
     }
 }
 
-export {Bullet, BulletSource};
+export {Bullet};

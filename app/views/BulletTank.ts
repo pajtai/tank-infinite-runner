@@ -1,6 +1,7 @@
 import {Bullet} from './Bullet';
-import {distanceBetweenPoints, toPoint} from '../utils';
+import {distanceBetweenPoints, pointIsInsideRectangle, toPoint} from '../utils';
 import {Point} from 'pixi.js';
+import {Rocket} from './Rocket';
 
 class BulletTank extends Bullet {
     tick(delta: number) {
@@ -14,6 +15,13 @@ class BulletTank extends Bullet {
         } else if (obstacle) {
             this._grid.shoot(tile);
             this.destroy();
+        } else {
+            const rockets = Rocket.getRockets();
+            rockets.forEach(rocket => {
+                if (pointIsInsideRectangle(new Point(this.container.x, this.container.y), rocket.container)) {
+                    rocket.destroy();
+                }
+            });
         }
     }
 }

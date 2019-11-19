@@ -10,9 +10,9 @@ import {View} from './View';
 import {textures} from '../textures';
 import {BulletTank} from './BulletTank';
 import {BulletTower} from './BulletTower';
-import {TowerRocket} from "./TowerRocket";
-import {Rocket} from "./Rocket";
+import {TowerRocket} from './TowerRocket';
 
+// TODO: add layers bottom to top
 // TODO: this class is too big
 class Terrain {
     public readonly terrain: Container;
