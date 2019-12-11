@@ -175,6 +175,7 @@ class Terrain {
 
             // Make sure this._tank show up on top
             this._tank.removeFromParent(this.terrain);
+            this.terrain.removeChild(this._tank.hitContainer);
             this._tank.addToParent(this.terrain);
 
             // TODO: destroy all paths

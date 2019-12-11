@@ -35,4 +35,9 @@ function toPoint(view: View): Point {
     return new Point(view.x, view.y);
 }
 
-export { createSpriteFromTexture, distanceBetweenPoints, isBetweenInclusive, pointIsInsideRectangle, randomIntFromInterval, toPoint };
+
+function isLeftOf(lineA: Point, lineB: Point, c: Point){
+    return ((lineB.x - lineA.x)*(c.y - lineA.y) - (lineB.y - lineA.y)*(c.x - lineA.x)) > 0;
+}
+
+export { isLeftOf, createSpriteFromTexture, distanceBetweenPoints, isBetweenInclusive, pointIsInsideRectangle, randomIntFromInterval, toPoint };

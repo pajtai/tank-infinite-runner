@@ -1,13 +1,14 @@
-import {Container} from 'pixi.js';
+import {Container, Graphics} from 'pixi.js';
 
 class View {
 
     public container: Container;
+    public hitContainer: Graphics;
 
     constructor(x: number, y: number, container: Container= new Container()) {
         this.container = container;
         this.container.x = x;
-        this.container.y = y
+        this.container.y = y;
     }
 
     addToParent(parent: Container) {
@@ -28,6 +29,18 @@ class View {
 
     get y() {
         return this.container.y;
+    }
+
+    get width() {
+        return this.container.width;
+    }
+
+    get height() {
+        return this.container.height;
+    }
+
+    get rotation() {
+        return this.container.rotation;
     }
 }
 

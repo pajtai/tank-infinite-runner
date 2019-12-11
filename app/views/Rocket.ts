@@ -83,7 +83,7 @@ class Rocket extends View {
         y = this.container.y + this._rocket.y;// + sinY * Grid.TILE_SIZE / 2;
         this.addToParent(Terrain.getInstance().terrain);
 
-        if (pointIsInsideRectangle(new Point(x, y), this._tank.container)) {
+        if (this._tank.isHit(new Point(x, y))) {
             events.emit(Events.GAME_OVER);
         }
     }

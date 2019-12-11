@@ -1,6 +1,6 @@
 import {Container, Graphics, Point, Sprite} from 'pixi.js';
 
-import {createSpriteFromTexture} from '../utils';
+import {createSpriteFromTexture, isLeftOf} from '../utils';
 import {Events, events, EventsShoot} from '../Events';
 import {Movement} from '../controllers/UserInteraction';
 import {Grid, Tile} from '../collections/grid';
@@ -11,9 +11,9 @@ import {Sound} from '../Sound';
 import {app} from '../app';
 import {Time} from '../models/Time';
 import {textures} from '../textures';
+import {Terrain} from './terrain';
 
 class Tank extends View {
-    public readonly hitContainer: Container;
     static _tank: Tank = null;
 
     private readonly _base: Sprite;
@@ -22,6 +22,8 @@ class Tank extends View {
 
     private _vx: number = 0;
     private _vy: number = 0;
+    private hitWidth = 36;
+    private hitHeight = 54;
     private _shooting: Movement = {x: 0, y: 0, force: 0};
     private readonly _speed: number = 0.2;
     private sound: any;
@@ -53,23 +55,66 @@ class Tank extends View {
         this.container.addChild(this._turret);
         this._turret.rotation = -Math.PI / 2;
 
-        const square = new Graphics();
-        square
-            .moveTo(0, 0)
-            .beginFill(0xafffaf, 0)
-            .drawRect(-25, -16, 40, 26);
-        square.x = 0;
-        square.y = 0;
-        this.hitContainer = square;
-        this.container.addChild(square);
-
         this.tankMove = this.tankMove.bind(this);
         this.shoot = this.shoot.bind(this);
         this.tick = this.tick.bind(this);
 
+        this.addHitContainer();
         events.on(Events.TANK_MOVE, this.tankMove);
         events.on(Events.TANK_SHOOT, this.shoot);
         events.on(Events.TICK, this.tick);
+    }
+
+    get topLeftGlobal(): Point {
+        const x = this.x - (this.hitWidth / 2) * Math.cos(this.rotation) + (this.hitHeight / 2) * Math.sin(this.rotation);
+        const y = this.y - (this.hitWidth / 2) * Math.sin(this.rotation) - (this.hitHeight / 2) * Math.cos(this.rotation);
+        return new Point(x, y);
+    }
+
+    get topRightGlobal(): Point {
+        const x = this.x + (this.hitWidth / 2) * Math.cos(this.rotation) + (this.hitHeight / 2) * Math.sin(this.rotation);
+        const y = this.y + (this.hitWidth / 2) * Math.sin(this.rotation) - (this.hitHeight / 2) * Math.cos(this.rotation);
+        return new Point(x, y);
+    }
+
+    get bottomLeftGlobal(): Point {
+        const x = this.x - (this.hitWidth / 2) * Math.cos(this.rotation) - (this.hitHeight / 2) * Math.sin(this.rotation);
+        const y = this.y - (this.hitWidth / 2) * Math.sin(this.rotation) + (this.hitHeight / 2) * Math.cos(this.rotation);
+        return new Point(x, y);
+    }
+
+    get bottomRightGlobal(): Point {
+        const x = this.x + (this.hitWidth / 2) * Math.cos(this.rotation) - (this.hitHeight / 2) * Math.sin(this.rotation);
+        const y = this.y + (this.hitWidth / 2) * Math.sin(this.rotation) + (this.hitHeight / 2) * Math.cos(this.rotation);
+        return new Point(x, y);
+    }
+
+    isHit(hit: Point) {
+        return isLeftOf(this.topLeftGlobal, this.topRightGlobal, hit) &&
+            isLeftOf(this.topRightGlobal, this.bottomRightGlobal, hit) &&
+            isLeftOf(this.bottomRightGlobal, this.bottomLeftGlobal, hit) &&
+            isLeftOf(this.bottomLeftGlobal, this.topLeftGlobal, hit);
+    }
+
+    addHitContainer() {
+        if (this.hitContainer) {
+            this.hitContainer.destroy();
+        }
+        const tl = this.topLeftGlobal;
+        const tr = this.topRightGlobal
+        const br = this.bottomRightGlobal;
+        const bl = this.bottomLeftGlobal;
+        const square = new Graphics();
+        square
+            .moveTo(0, 0)
+            .beginFill(0xff0000, 0.7)
+            .drawCircle(tl.x, tl.y, 2)
+            .drawCircle(tr.x, tr.y, 2)
+            .drawCircle(bl.x, bl.y, 2)
+            .drawCircle(br.x, br.y, 2);
+        square.x = 0;
+        square.y = 0;
+        this.hitContainer = square;
     }
 
     tankMove(direction: Movement) {
@@ -92,6 +137,8 @@ class Tank extends View {
         }
         this.tryAndShoot();
         if (!this._vx && !this._vy) {
+            // this.addHitContainer();
+            // Terrain.getInstance().terrain.addChild(this.hitContainer);
             return;
         }
         this.container.x += (delta * this._vx);
@@ -121,6 +168,8 @@ class Tank extends View {
             this.container.x -= (delta * this._vx);
             this.container.y -= (delta * this._vy);
         }
+        // this.addHitContainer();
+        // Terrain.getInstance().terrain.addChild(this.hitContainer);
         this._turret.rotation = this._turretRotation - this.container.rotation;
     }
 

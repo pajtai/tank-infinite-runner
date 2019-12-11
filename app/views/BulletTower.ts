@@ -1,5 +1,5 @@
 import {Bullet} from './Bullet';
-import {pointIsInsideRectangle, toPoint} from '../utils';
+import {toPoint} from '../utils';
 import {Events, events, EventsShoot} from '../Events';
 import {cameraView} from './CameraView';
 import {Tank} from './Tank';
@@ -20,7 +20,8 @@ class BulletTower extends Bullet {
 
         const tile = this.convertPixelToTile(toPoint(this));
         const obstacle = this._grid.getObstacle(tile);
-        if (pointIsInsideRectangle(toPoint(this), this._tank.container)) {
+        const point = toPoint(this);
+        if (this._tank.isHit(point)) {
             events.emit(Events.GAME_OVER);
         } else if (obstacle && obstacle !== this._source) {
             this._grid.shoot(tile);
